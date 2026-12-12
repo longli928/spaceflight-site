@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>航天活动日程表预告</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#111830; --card:#151d38; --card2:#1a2447;
+  --line:#27325c; --text:#eef1fb; --muted:#9aa7cc; --faint:#6f7da8;
+  --accent:#5ea8ff; --accent2:#ffb454; --ok:#3ecf8e; --bad:#ff6b6b;
+  --warn:#ffb454; --chip:#1e2a52;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,#0b1020 0%,#0d1430 320px,#0b1020 100%);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+h1{font-size:26px;margin:2px 0 4px;letter-spacing:.02em}
+.subtitle{color:var(--muted);font-size:13px}
+.update-times{text-align:right;color:var(--muted);font-size:12.5px;line-height:1.7;white-space:nowrap;padding-top:6px}
+.next-card{margin-top:16px;background:linear-gradient(135deg,#1b2a5e,#14204a 60%,#101a3e);
+  border:1px solid #33509e;border-radius:16px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.next-label{font-size:12px;letter-spacing:.18em;color:var(--accent2);font-weight:700}
+.next-name{font-size:22px;font-weight:700;margin:6px 0 4px;line-height:1.35}
+.countdown{display:flex;gap:10px;margin:12px 0 10px;flex-wrap:wrap}
+.cd-cell{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  min-width:64px;text-align:center;padding:8px 6px 6px}
+.cd-num{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd-unit{font-size:11px;color:var(--muted)}
+.meta-lines{color:#c9d4f5;font-size:13.5px;line-height:1.8}
+.meta-lines .k{color:var(--faint)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px}
+.tab-btn{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:8px 18px;font-size:15px;cursor:pointer}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#07122e;font-weight:700}
+.filter-btn{position:relative;background:var(--card);color:var(--text);border:1px solid var(--line);
+  border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.filter-btn .badge{display:inline-block;background:var(--accent2);color:#231600;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:1px 8px;margin-left:7px;vertical-align:1px}
+.filter-panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px;margin-bottom:14px}
+.filter-panel.open{display:block}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.filter-grid label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.filter-grid select,.filter-grid input{width:100%;background:var(--bg2);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14.5px;outline:none}
+.filter-grid select:focus,.filter-grid input:focus{border-color:var(--accent)}
+.result-count{color:var(--faint);font-size:12.5px;margin:2px 2px 10px}
+.launch{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.launch-head{display:flex;gap:13px;padding:13px 15px;cursor:pointer;align-items:flex-start;width:100%;
+  background:none;border:none;color:inherit;text-align:left;font:inherit}
+.launch-head:hover{background:var(--card2)}
+.thumb{width:74px;height:74px;flex:0 0 74px;border-radius:10px;object-fit:cover;background:var(--bg2)}
+.thumb-ph{width:74px;height:74px;flex:0 0 74px;border-radius:10px;background:linear-gradient(145deg,#22336e,#141f45);
+  display:flex;align-items:center;justify-content:center;font-size:26px;color:#8fb4ff}
+.head-main{flex:1;min-width:0}
+.launch-name{font-size:16.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 5px}
+.chip{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--chip);color:#bcd0ff;border:1px solid var(--line)}
+.chip.status-scheduled{color:#9fd0ff}.chip.status-tbd{color:#c9d4f5}
+.chip.status-success{color:#0c2b1c;background:var(--ok);border-color:var(--ok);font-weight:700}
+.chip.status-failure{color:#330d0d;background:var(--bad);border-color:var(--bad);font-weight:700}
+.chip.status-cancelled{color:#2b2108;background:#c9a24d;border-color:#c9a24d;font-weight:700}
+.chip.badge-delayed{color:#2b1a02;background:var(--warn);border-color:var(--warn);font-weight:700}
+.chip.badge-advanced{color:#06283a;background:#54c8e8;border-color:#54c8e8;font-weight:700}
+.head-meta{color:var(--muted);font-size:13px;line-height:1.75}
+.head-meta .bj{color:#dbe4ff}
+.chevron{flex:0 0 auto;color:var(--faint);font-size:18px;padding-top:4px;transition:transform .18s}
+.launch.open .chevron{transform:rotate(180deg)}
+.detail{display:none;border-top:1px solid var(--line);padding:16px 17px 18px;background:rgba(0,0,0,.16)}
+.launch.open .detail{display:block}
+.detail h3{font-size:17px;margin:0 0 6px;line-height:1.45}
+.detail h4{font-size:14.5px;margin:20px 0 9px;color:#cfe0ff;border-left:3px solid var(--accent);padding-left:9px}
+.detail p{margin:6px 0;color:#d5ddf6}
+.note{color:var(--muted)!important;font-size:13.5px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 22px;margin-top:8px}
+.fact{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:13.5px}
+.fact .fl{color:var(--faint);flex:0 0 auto}.fact .fv{text-align:right;color:#e6ecff;overflow-wrap:anywhere}
+.patch-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.patch-img{width:104px;height:104px;object-fit:contain;background:rgba(255,255,255,.05);border-radius:12px;padding:6px}
+.link-btn{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:9px;
+  padding:7px 14px;font-size:13.5px;margin:4px 8px 4px 0}
+.window-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-top:6px}
+.win-node{display:flex;gap:12px;position:relative;padding:0 0 18px 2px}
+.win-node:last-child{padding-bottom:2px}
+.win-node::before{content:"";position:absolute;left:8px;top:18px;bottom:-2px;width:2px;background:#33509e}
+.win-node:last-child::before{display:none}
+.win-dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;background:var(--bg2);
+  border:3px solid var(--accent);margin-top:3px;z-index:1}
+.win-node.t0 .win-dot{background:var(--accent2);border-color:var(--accent2);box-shadow:0 0 0 4px rgba(255,180,84,.22)}
+.win-title{font-weight:700;font-size:14.5px}
+.win-node.t0 .win-title{color:var(--accent2)}
+.win-time{color:var(--muted);font-size:13px;line-height:1.7}
+.win-bar-wrap{margin:14px 2px 4px}
+.win-bar{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,#2a4a96,#5ea8ff,#2a4a96)}
+.win-t0{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px;background:var(--accent2);
+  transform:translateX(-50%);box-shadow:0 0 8px rgba(255,180,84,.8)}
+.win-bar-labels{display:flex;justify-content:space-between;color:var(--faint);font-size:11.5px;margin-top:5px}
+.instant-tag{display:inline-block;background:rgba(255,180,84,.16);color:var(--accent2);border:1px solid rgba(255,180,84,.5);
+  border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:700;margin-top:8px}
+.orbit-line{margin-top:13px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.12);color:#dbe4ff;font-size:14px}
+.orbit-line .k{color:var(--faint)}
+.report{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.report-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.report .when{color:var(--faint);font-size:12.5px;font-weight:400}
+.report p{font-size:14px}
+.kind-tag{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--chip);color:#bcd0ff;border:1px solid var(--line);font-weight:400}
+.purpose{background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.4);border-radius:10px;padding:10px 14px;margin:10px 0;color:#d9f5e7}
+.photo-img{max-width:100%;border-radius:12px;display:block;margin-top:8px}
+.photo-cap{color:var(--faint);font-size:12.5px;margin-top:6px}
+.map-wrap{margin-top:8px}
+.map-canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#dfe7ee}
+.notice-list{margin-top:11px;display:grid;gap:9px}
+.notice{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;color:#d5ddf6}
+.notice b{color:#fff}
+.simple-list{list-style:none;margin:0;padding:0}
+.simple-list li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:14px}
+.simple-list li:last-child{border-bottom:none}
+.li-meta{color:var(--faint);font-size:12.5px}
+details.flight-plan summary{cursor:pointer;color:#cfe0ff;font-weight:600;padding:4px 0}
+.fp-row{display:flex;gap:13px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:13.5px;align-items:baseline}
+.fp-off{flex:0 0 92px;font-variant-numeric:tabular-nums;color:var(--accent2);font-weight:700}
+.fp-detail{color:var(--muted)}
+.bottom-link{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.state-box{text-align:center;color:var(--muted);padding:46px 18px;background:var(--card);
+  border:1px dashed var(--line);border-radius:14px;line-height:1.9}
+.spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);
+  border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{margin-top:34px;text-align:center;color:var(--faint);font-size:12.5px;line-height:1.9}
+@media (max-width:560px){
+  h1{font-size:21px}.next-name{font-size:18px}
+  .update-times{text-align:left;padding-top:0}
+  .thumb,.thumb-ph{width:54px;height:54px;flex-basis:54px}
+  .cd-cell{min-width:56px;flex:1}.cd-num{font-size:23px}
+  .detail{padding:14px 13px 16px}
+  .fp-off{flex-basis:78px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>航天活动日程表预告</h1>
+      <div class="subtitle">全球发射排期 · 北京时间与本地时间对照</div>
+    </div>
+    <div class="update-times">
+      <div id="updatedAt">数据更新时间：—</div>
+      <div id="nextUpdateAt">数据下一次更新：—</div>
+    </div>
+  </header>
+
+  <section id="nextCard" aria-live="polite"></section>
+
+  <div class="toolbar">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabUpcoming" type="button">即将发射</button>
+      <button class="tab-btn" id="tabLaunched" type="button">已发射</button>
+    </nav>
+    <button class="filter-btn" id="filterBtn" type="button" aria-expanded="false">筛选<span class="badge" id="filterBadge" style="display:none"></span></button>
+  </div>
+
+  <section class="filter-panel" id="filterPanel">
+    <div class="filter-grid">
+      <div>
+        <label for="fRange">时间范围</label>
+        <select id="fRange">
+          <option value="0">全部时间</option>
+          <option value="7">未来 7 天</option>
+          <option value="30">未来 30 天</option>
+          <option value="90">未来 90 天</option>
+        </select>
+      </div>
+      <div>
+        <label for="fCategory">任务类别</label>
+        <select id="fCategory"><option value="">全部任务</option></select>
+      </div>
+      <div>
+        <label for="fCountry">国家</label>
+        <select id="fCountry"><option value="">全部国家</option></select>
+      </div>
+      <div>
+        <label for="fSearch">搜索</label>
+        <input id="fSearch" type="search" placeholder="火箭 / 任务 / 地点，中英文均可" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <div class="result-count" id="resultCount"></div>
+  <main id="list"></main>
+
+  <footer>数据来源：Launch Library 2 与 NASASpaceFlight 论坛 · 每 2 小时自动更新</footer>
+</div>
+
+<script>
+"use strict";
+/* ============ 工具 ============ */
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function isNum(v){ return typeof v === "number" && isFinite(v); }
+function arr(v){ return Array.isArray(v) ? v : []; }
+function safeUrl(u){
+  if (typeof u !== "string") return null;
+  u = u.trim();
+  if (!/^https?:\/\//i.test(u)) return null;
+  if (/spacelaunchnow\.app/i.test(u)) return null;
+  return u;
+}
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+/* 北京时间（UTC+8）部件 */
+function bjParts(ms){
+  var d = new Date(ms + 8 * 3600 * 1000);
+  return { y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(),
+           h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds() };
+}
+function fmtBJ(ms){ /* M月D日 HH:MM */
+  if (!isNum(ms)) return "—";
+  var p = bjParts(ms);
+  return p.mo + "月" + p.d + "日 " + pad2(p.h) + ":" + pad2(p.mi);
+}
+function fmtBJFull(ms){ /* YYYY年M月D日 HH:MM */
+  if (!isNum(ms)) return "—";
+  var p = bjParts(ms);
+  return p.y + "年" + p.mo + "月" + p.d + "日 " + pad2(p.h) + ":" + pad2(p.mi);
+}
+function localParts(ms){
+  var d = new Date(ms);
+  return { y:d.getFullYear(), mo:d.getMonth()+1, d:d.getDate(), h:d.getHours(), mi:d.getMinutes() };
+}
+function fmtLocal(ms){
+  if (!isNum(ms)) return "—";
+  var p = localParts(ms);
+  return p.y + "年" + p.mo + "月" + p.d + "日 " + pad2(p.h) + ":" + pad2(p.mi);
+}
+/* 按精度粗略表述，避免假精确 */
+function coarseLabel(ms, precision, parts){
+  if (!isNum(ms)) return "时间待定";
+  var p = parts(ms), pr = String(precision || "Minute");
+  if (pr === "Minute") return null; /* 精确 */
+  if (pr === "Day") return "NET " + p.y + "年" + p.mo + "月" + p.d + "日";
+  if (pr === "Month") return "NET " + p.y + "年" + p.mo + "月";
+  var q = pr.match(/^Quarter\s*([1-4])$/);
+  if (q) return "NET " + p.y + "年第" + q[1] + "季度";
+  var half = pr.match(/^Year Half\s*([12])$/);
+  if (half) return "NET " + p.y + "年" + (half[1] === "1" ? "上半年" : "下半年");
+  if (pr === "Year") return "NET " + p.y + "年";
+  return "NET " + p.y + "年" + p.mo + "月";
+}
+function timeLabelBJ(l){
+  var c = coarseLabel(l.netMs, l.netPrecision, bjParts);
+  return c || fmtBJFull(l.netMs);
+}
+function timeLabelLocal(l){
+  var c = coarseLabel(l.netMs, l.netPrecision, localParts);
+  return c || fmtLocal(l.netMs);
+}
+function isLaunched(l){ return l.statusAbbrev === "Success" || l.statusAbbrev === "Failure"; }
+function isCancelled(l){ return /cancel/i.test(String(l.statusAbbrev || "")); }
+function statusInfo(l){
+  if (isCancelled(l)) return { text:"已取消", cls:"status-cancelled" };
+  switch (l.statusAbbrev){
+    case "Success": return { text:"成功", cls:"status-success" };
+    case "Failure": return { text:"失败", cls:"status-failure" };
+    case "Scheduled": return { text:"已排期", cls:"status-scheduled" };
+    case "TBD": return { text:"待定", cls:"status-tbd" };
+    default: return { text: l.statusAbbrev ? String(l.statusAbbrev) : "待定", cls:"status-tbd" };
+  }
+}
+/* 最近一条带方向的更新 -> 已推迟 / 已提前徽标 */
+function directionBadge(l){
+  var ups = arr(l.sln && l.sln.updates).filter(function(u){
+    return u && (u.direction === "delayed" || u.direction === "advanced");
+  });
+  if (!ups.length) return "";
+  ups.sort(function(a,b){ return (b.atMs||0) - (a.atMs||0); });
+  return ups[0].direction === "delayed"
+    ? '<span class="chip badge-delayed">已推迟</span>'
+    : '<span class="chip badge-advanced">已提前</span>';
+}
+function placeLabel(l){
+  var parts = [];
+  if (l.padName) parts.push(l.padName);
+  if (l.locationName && l.locationName !== l.padName) parts.push(l.locationName);
+  return parts.join(" · ") || l.countryName || "地点待公布";
+}
+
+/* ============ 状态 ============ */
+var state = {
+  launches: [], tab: "upcoming",
+  range: 0, category: "", country: "", query: "",
+  expanded: {}, nextLaunch: null, loaded: false
+};
+
+/* ============ 顶部时间 ============ */
+function nextEvenHourBJ(fromMs){
+  var p = bjParts(fromMs);
+  var base = Date.UTC(p.y, p.mo - 1, p.d, p.h, 0, 0) - 8 * 3600 * 1000;
+  var add = (p.h % 2 === 0) ? 2 : 1; /* 下一个偶数整点 */
+  return base + add * 3600 * 1000;
+}
+function renderUpdateTimes(data){
+  var upd = null;
+  if (data && data.updatedAt){
+    var t = typeof data.updatedAt === "number" ? data.updatedAt : Date.parse(data.updatedAt);
+    if (isNum(t)) upd = t;
+  }
+  $("updatedAt").textContent = "数据更新时间：" + (upd ? fmtBJ(upd) + "（北京时间）" : "—");
+  var nxt = (data && isNum(data.nextUpdateMs)) ? data.nextUpdateMs : nextEvenHourBJ(Date.now());
+  $("nextUpdateAt").textContent = "数据下一次更新：" + fmtBJ(nxt) + "（北京时间）";
+}
+
+/* ============ 下一发 ============ */
+function pickNext(launches){
+  var now = Date.now();
+  var cands = launches.filter(function(l){
+    return l && isNum(l.netMs) && l.netMs > now &&
+      (l.statusAbbrev === "Scheduled" || l.statusAbbrev === "TBD") &&
+      l.netPrecision === "Minute";
+  });
+  cands.sort(function(a,b){ return a.netMs - b.netMs; });
+  return cands[0] || null;
+}
+function renderNext(){
+  var box = $("nextCard"), l = state.nextLaunch;
+  if (!state.loaded){ box.innerHTML = ""; return; }
+  if (!l){
+    box.innerHTML = '<div class="next-card"><div class="next-label">下一发</div>' +
+      '<div class="next-name">暂无已排期的精确发射时间</div>' +
+      '<div class="meta-lines">有新的排期后这里会自动显示最近一发。</div></div>';
+    return;
+  }
+  var st = statusInfo(l);
+  box.innerHTML =
+    '<div class="next-card">' +
+      '<div class="next-label">下一发 · 全球最近</div>' +
+      '<div class="next-name">' + esc(l.name || l.missionName || "未命名任务") + '</div>' +
+      '<div class="chips"><span class="chip ' + st.cls + '">' + esc(st.text) + '</span>' +
+        (l.category ? '<span class="chip">' + esc(l.category) + '</span>' : '') +
+        directionBadge(l) + '</div>' +
+      '<div class="countdown" id="countdown">' +
+        ["天","时","分","秒"].map(function(u){
+          return '<div class="cd-cell"><div class="cd-num">--</div><div class="cd-unit">' + u + '</div></div>';
+        }).join("") +
+      '</div>' +
+      '<div class="meta-lines">' +
+        '<div><span class="k">北京时间</span> ' + esc(fmtBJFull(l.netMs)) + '</div>' +
+        '<div><span class="k">本地时间</span> ' + esc(fmtLocal(l.netMs)) + '</div>' +
+        '<div><span class="k">发射地点</span> ' + esc(placeLabel(l)) + '</div>' +
+        (l.provider ? '<div><span class="k">运营方</span> ' + esc(l.provider) + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  tickCountdown();
+}
+function tickCountdown(){
+  var l = state.nextLaunch, el = $("countdown");
+  if (!l || !el) return;
+  var diff = Math.max(0, l.netMs - Date.now());
+  var s = Math.floor(diff / 1000);
+  var vals = [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60];
+  var nums = el.querySelectorAll(".cd-num");
+  for (var i = 0; i < nums.length && i < 4; i++) nums[i].textContent = pad2(vals[i]);
+}
+setInterval(tickCountdown, 1000);
+
+/* ============ 筛选 ============ */
+function buildFilterOptions(){
+  function counts(keyFn){
+    var m = {};
+    state.launches.forEach(function(l){
+      var k = keyFn(l);
+      if (k) m[k] = (m[k] || 0) + 1;
+    });
+    return Object.keys(m).sort(function(a,b){ return m[b] - m[a] || a.localeCompare(b); })
+      .map(function(k){ return { key:k, n:m[k] }; });
+  }
+  var cats = counts(function(l){ return l.category || ""; });
+  $("fCategory").innerHTML = '<option value="">全部任务</option>' + cats.map(function(c){
+    return '<option value="' + esc(c.key) + '">' + esc(c.key) + "（" + c.n + "）</option>";
+  }).join("");
+  /* 国家：以中文名为准计数 */
+  var countries = counts(function(l){ return l.countryName || l.countryCode || ""; });
+  $("fCountry").innerHTML = '<option value="">全部国家</option>' + countries.map(function(c){
+    return '<option value="' + esc(c.key) + '">' + esc(c.key) + "（" + c.n + "）</option>";
+  }).join("");
+  $("fCategory").value = state.category;
+  $("fCountry").value = state.country;
+}
+function updateFilterBadge(){
+  var parts = [];
+  if (state.range) parts.push("未来" + state.range + "天");
+  if (state.category) parts.push(state.category);
+  if (state.country) parts.push(state.country);
+  if (state.query) parts.push("“" + state.query + "”");
+  var badge = $("filterBadge");
+  if (parts.length){
+    badge.style.display = "";
+    badge.textContent = parts.join(" · ");
+  } else {
+    badge.style.display = "none";
+    badge.textContent = "";
+  }
+}
+function passesFilters(l){
+  if (state.category && l.category !== state.category) return false;
+  if (state.country && (l.countryName || l.countryCode || "") !== state.country) return false;
+  if (state.range && isNum(l.netMs)){
+    var now = Date.now(), span = state.range * 86400 * 1000;
+    if (state.tab === "launched"){
+      if (l.netMs < now - span) return false; /* 已发射按过去同等天数 */
+    } else {
+      if (l.netMs > now + span) return false;
+    }
+  }
+  if (state.query){
+    var hay = ((l.searchText || "") + " " + (l.name || "") + " " + (l.missionName || "") +
+               " " + (l.rocket || "")).toLowerCase();
+    if (hay.indexOf(state.query.toLowerCase()) === -1) return false;
+  }
+  return true;
+}
+
+/* ============ 列表 ============ */
+function renderList(){
+  var list = $("list");
+  if (!state.loaded) return;
+  var items = state.launches.filter(function(l){
+    if (!l) return false;
+    return state.tab === "launched" ? isLaunched(l) : !isLaunched(l);
+  }).filter(passesFilters);
+  items.sort(function(a,b){
+    var d = (a.netMs || 0) - (b.netMs || 0);
+    return state.tab === "launched" ? -d : d;
+  });
+  $("resultCount").textContent = "共 " + items.length + " 发" +
+    (state.tab === "launched" ? "（按发射时间倒序）" : "（按发射时间升序）");
+  if (!items.length){
+    list.innerHTML = '<div class="state-box">当前筛选下没有发射记录。<br>换个时间范围、类别或搜索词试试。</div>';
+    return;
+  }
+  list.innerHTML = items.map(rowHtml).join("");
+  /* 展开的详情初始化航迹图 */
+  items.forEach(function(l){
+    if (state.expanded[l.id]) initDetailExtras(l);
+  });
+}
+function rowHtml(l){
+  var st = statusInfo(l);
+  var img = safeUrl(l.imageUrl);
+  var thumb = img
+    ? '<img class="thumb" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;thumb-ph&quot;>🚀</div>\'">'
+    : '<div class="thumb-ph">🚀</div>';
+  var open = state.expanded[l.id] ? " open" : "";
+  return '<article class="launch' + open + '" data-id="' + esc(l.id) + '">' +
+    '<button class="launch-head" type="button" aria-expanded="' + (open ? "true" : "false") + '">' +
+      thumb +
+      '<span class="head-main">' +
+        '<span class="launch-name">' + esc(l.name || ((l.rocket||"") + " | " + (l.missionName||""))) + '</span>' +
+        '<span class="chips">' +
+          (l.category ? '<span class="chip">' + esc(l.category) + '</span>' : '') +
+          '<span class="chip ' + st.cls + '">' + esc(st.text) + '</span>' +
+          directionBadge(l) +
+        '</span>' +
+        '<span class="head-meta">' +
+          '<span class="bj">北京时间 ' + esc(timeLabelBJ(l)) + '</span><br>' +
+          '本地时间 ' + esc(timeLabelLocal(l)) + '<br>' +
+          esc(placeLabel(l)) +
+        '</span>' +
+      '</span>' +
+      '<span class="chevron">▾</span>' +
+    '</button>' +
+    '<div class="detail">' + (open ? detailHtml(l) : "") + '</div>' +
+  '</article>';
+}
+
+/* ============ 详情 ============ */
+function detailHtml(l){
+  var sln = l.sln || {};
+  var html = "";
+  var title = sln.missionHeadline || l.missionName || l.name || "任务详情";
+  html += "<h3>" + esc(title) + "</h3>";
+  if (l.description) html += "<p>" + esc(l.description) + "</p>";
+  if (l.note) html += '<p class="note">' + esc(l.note) + "</p>";
+
+  var facts = arr(l.detailFacts).filter(function(f){ return f && f.label && f.value != null && f.value !== ""; });
+  if (facts.length){
+    html += '<div class="facts">' + facts.map(function(f){
+      return '<div class="fact"><span class="fl">' + esc(f.label) + '</span><span class="fv">' + esc(f.value) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  var patch = safeUrl(l.patchUrl), traj = safeUrl(l.trajectoryUrl), webcast = safeUrl(l.webcastUrl);
+  if (patch || traj || webcast){
+    html += '<div class="patch-row">';
+    if (patch) html += '<img class="patch-img" src="' + esc(patch) + '" alt="任务徽章" loading="lazy" onerror="this.style.display=\'none\'">';
+    html += "<div>";
+    if (traj) html += '<a class="link-btn" href="' + esc(traj) + '" target="_blank" rel="noopener">航迹图 ↗</a>';
+    if (webcast) html += '<a class="link-btn" href="' + esc(webcast) + '" target="_blank" rel="noopener">直播链接 ↗</a>';
+    html += "</div></div>";
+  }
+
+  html += isLaunched(l) ? resultHtml(l) : windowHtml(l);
+  if (l.notam && arr(l.notam.notices).length) html += notamHtml(l);
+  html += dateChangeHtml(l);
+  html += slnSectionsHtml(l);
+
+  /* 底部链接 */
+  var bottom = null, bottomText = "";
+  if (isLaunched(l)){
+    var reports = arr(l.result && l.result.reports);
+    if (reports.length && safeUrl(reports[0].sourceUrl)){
+      bottom = safeUrl(reports[0].sourceUrl); bottomText = "查看官媒通报 ↗";
+    }
+  } else if (safeUrl(sln.missionPageUrl)){
+    bottom = safeUrl(sln.missionPageUrl); bottomText = "官方任务页 ↗";
+  }
+  if (bottom){
+    html += '<div class="bottom-link"><a class="link-btn" href="' + esc(bottom) +
+      '" target="_blank" rel="noopener">' + bottomText + "</a></div>";
+  }
+  return html;
+}
+
+function windowHtml(l){
+  var ws = l.windowStartMs, we = l.windowEndMs, net = l.netMs;
+  var html = "<h4>发射窗口</h4><div class=\"window-box\">";
+  function node(cls, title, ms){
+    return '<div class="win-node ' + cls + '"><span class="win-dot"></span><span>' +
+      '<span class="win-title">' + title + '</span><br>' +
+      '<span class="win-time">北京时间 ' + esc(fmtBJFull(ms)) + "<br>本地时间 " + esc(fmtLocal(ms)) + "</span>" +
+      "</span></div>";
+  }
+  if (isNum(ws) && isNum(we) && we >= ws){
+    if (ws === we){
+      html += node("t0", "计划发射（T-0）", isNum(net) ? net : ws);
+      html += '<span class="instant-tag">瞬时窗口 · 必须准时发射</span>';
+    } else {
+      html += node("", "窗口打开", ws);
+      if (isNum(net)) html += node("t0", "计划发射（T-0）", net);
+      html += node("", "窗口关闭", we);
+      var pct = isNum(net) ? Math.min(100, Math.max(0, (net - ws) / (we - ws) * 100)) : 0;
+      html += '<div class="win-bar-wrap"><div class="win-bar">' +
+        '<span class="win-t0" style="left:' + pct.toFixed(1) + '%"></span></div>' +
+        '<div class="win-bar-labels"><span>' + esc(fmtBJ(ws)) + "</span><span>T-0 " +
+        esc(isNum(net) ? fmtBJ(net) : "—") + "</span><span>" + esc(fmtBJ(we)) + "</span></div></div>";
+    }
+  } else {
+    /* 无窗口数据：只显示计划发射时间，不编窗口 */
+    html += '<div class="win-node t0"><span class="win-dot"></span><span>' +
+      '<span class="win-title">计划发射</span><br>' +
+      '<span class="win-time">北京时间 ' + esc(timeLabelBJ(l)) + "<br>本地时间 " + esc(timeLabelLocal(l)) + "</span>" +
+      "</span></div>";
+    if (l.netPrecision === "Minute") html += '<span class="instant-tag">必须准时发射</span>';
+  }
+  if (l.orbit) html += '<div class="orbit-line"><span class="k">目标轨道</span> ' + esc(l.orbit) + "</div>";
+  html += "</div>";
+  return html;
+}
+
+function resultHtml(l){
+  var r = l.result || {};
+  var reports = arr(r.reports);
+  var html = "<h4>官方结果通报</h4>";
+  if (r.purposeZh){
+    html += '<div class="purpose">载荷用途（以官方通报为准）：' + esc(r.purposeZh) + "</div>";
+  }
+  if (!reports.length){
+    html += '<p class="note">官方通报尚未公布。</p>';
+  } else {
+    html += reports.map(function(rep){
+      if (!rep) return "";
+      var kind = rep.sourceKind === "operator"
+        ? '<span class="kind-tag">运营方官方通报</span>'
+        : '<span class="kind-tag">官方通报</span>';
+      var url = safeUrl(rep.sourceUrl);
+      return '<div class="report"><div class="report-head">' + esc(rep.sourceName || "官方机构") + kind +
+        (isNum(rep.atMs) ? '<span class="when">' + esc(fmtBJFull(rep.atMs)) + "（北京时间）</span>" : "") +
+        "</div>" +
+        (rep.comment ? "<p>" + esc(rep.comment) + "</p>" : "") +
+        (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : "") +
+        "</div>";
+    }).join("");
+  }
+  var photo = safeUrl(r.photoUrl);
+  if (photo){
+    html += '<img class="photo-img" src="' + esc(photo) + '" alt="发射实拍" loading="lazy" onerror="this.style.display=\'none\'">';
+    var cap = [];
+    if (r.photoCredit) cap.push("图片：" + r.photoCredit);
+    var psu = safeUrl(r.photoSourceUrl);
+    html += '<div class="photo-cap">' + esc(cap.join(" ")) +
+      (psu ? ' <a href="' + esc(psu) + '" target="_blank" rel="noopener">图片来源 ↗</a>' : "") + "</div>";
+  }
+  return html;
+}
+
+function dateChangeHtml(l){
+  var ups = arr(l.sln && l.sln.updates).filter(function(u){
+    if (!u) return false;
+    if (u.direction === "delayed" || u.direction === "advanced") return true;
+    return /改期|推迟|提前|rescheduled|delayed/i.test(String(u.comment || ""));
+  });
+  if (!ups.length) return "";
+  ups = ups.slice().sort(function(a,b){ return (a.atMs||0) - (b.atMs||0); });
+  return "<h4>发射日期变更记录</h4><ul class=\"simple-list\">" + ups.map(function(u){
+    return "<li>" +
+      (isNum(u.atMs) ? '<span class="li-meta">' + esc(fmtBJFull(u.atMs)) + "（北京时间）</span><br>" : "") +
+      esc(u.comment || "") +
+      (isNum(u.targetMs) ? '<br><span class="li-meta">变更后时间：北京时间 ' + esc(fmtBJFull(u.targetMs)) + "</span>" : "") +
+      "</li>";
+  }).join("") + "</ul>";
+}
+
+function fmtOffset(sec){
+  if (!isNum(sec)) return "T±—";
+  var sign = sec < 0 ? "T-" : "T+", a = Math.abs(Math.round(sec));
+  var h = Math.floor(a/3600), m = Math.floor(a%3600/60), s = a%60;
+  return sign + (h ? h + ":" + pad2(m) : pad2(m)) + ":" + pad2(s);
+}
+function slnSectionsHtml(l){
+  var sln = l.sln;
+  if (!sln) return "";
+  var html = "";
+
+  var mp = safeUrl(sln.missionPageUrl);
+  if (mp){
+    html += '<h4>任务页面</h4><p><a href="' + esc(mp) + '" target="_blank" rel="noopener">官方任务页 ↗</a></p>';
+  }
+
+  var news = arr(sln.news).filter(function(n){ return n && n.title; });
+  if (news.length){
+    html += '<h4>新闻报道</h4><ul class="simple-list">' + news.map(function(n){
+      var url = safeUrl(n.url);
+      var meta = [n.source, isNum(n.atMs) ? fmtBJFull(n.atMs) + "（北京时间）" : ""].filter(Boolean).join(" · ");
+      return "<li>" + (url
+        ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>"
+        : esc(n.title)) +
+        (meta ? '<br><span class="li-meta">' + esc(meta) + "</span>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  var ups = arr(sln.updates).filter(function(u){ return u && (u.comment || isNum(u.atMs)); });
+  if (ups.length){
+    html += '<h4>更新记录</h4><ul class="simple-list">' + ups.map(function(u){
+      var url = safeUrl(u.sourceUrl);
+      var meta = [isNum(u.atMs) ? fmtBJFull(u.atMs) + "（北京时间）" : "", u.by || ""].filter(Boolean).join(" · ");
+      return "<li>" + (meta ? '<span class="li-meta">' + esc(meta) + "</span><br>" : "") +
+        esc(u.comment || "") +
+        (url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">来源 ↗</a>' : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  var fp = arr(sln.flightPlan).filter(function(s){ return s && (s.label || s.detail); });
+  if (fp.length){
+    html += '<h4>飞行计划</h4><details class="flight-plan"><summary>展开飞行计划（' + fp.length + ' 步）</summary>' +
+      fp.map(function(s){
+        return '<div class="fp-row"><span class="fp-off">' + esc(fmtOffset(s.offsetSec)) + "</span>" +
+          "<span>" + esc(s.label || "") +
+          (s.detail ? ' <span class="fp-detail">' + esc(s.detail) + "</span>" : "") + "</span></div>";
+      }).join("") + "</details>";
+  }
+
+  var b = sln.booster;
+  if (b && typeof b === "object"){
+    var labelMap = { serial:"编号", flights:"飞行次数", status:"状态",
+      landingType:"回收方式", landingLocation:"回收地点", type:"型号", name:"名称" };
+    var rows = [];
+    Object.keys(labelMap).forEach(function(k){
+      if (b[k] != null && b[k] !== "") rows.push([labelMap[k], b[k]]);
+    });
+    Object.keys(b).forEach(function(k){
+      if (k === "history" || labelMap[k]) return;
+      if (typeof b[k] === "string" || typeof b[k] === "number") rows.push([k, b[k]]);
+    });
+    var hist = arr(b.history);
+    if (rows.length || hist.length){
+      html += "<h4>助推器</h4>";
+      if (rows.length){
+        html += '<div class="facts">' + rows.map(function(r){
+          return '<div class="fact"><span class="fl">' + esc(r[0]) + '</span><span class="fv">' + esc(r[1]) + "</span></div>";
+        }).join("") + "</div>";
+      }
+      if (hist.length){
+        html += '<ul class="simple-list">' + hist.map(function(h){
+          if (!h) return "";
+          var bits = [h.num != null ? "第 " + h.num + " 次飞行" : "", h.name || "",
+                      h.date || "", h.landing || "", h.current ? "（本次）" : ""].filter(Boolean);
+          return "<li>" + esc(bits.join(" · ")) + "</li>";
+        }).join("") + "</ul>";
+      }
+    }
+  }
+  return html;
+}
+
+/* ============ 航行通告航迹图 ============ */
+function notamHtml(l){
+  var notices = arr(l.notam.notices);
+  var html = "<h4>航行通告推测航迹</h4>" +
+    '<div class="map-wrap"><canvas class="map-canvas" width="920" height="560" data-notam-id="' + esc(l.id) + '"></canvas></div>' +
+    '<div class="notice-list">' + notices.map(function(n){
+      if (!n) return "";
+      var url = safeUrl(n.sourceUrl);
+      var when = (isNum(n.startMs) && isNum(n.endMs))
+        ? "北京时间 " + fmtBJFull(n.startMs) + " 至 " + fmtBJFull(n.endMs) : "";
+      return '<div class="notice"><b>航行通告 ' + esc(n.id || "") + "</b>" +
+        (n.fir ? " · 情报区 " + esc(n.fir) : "") +
+        (when ? "<br>" + esc(when) : "") +
+        (n.note ? "<br>" + esc(n.note) : "") +
+        (url ? '<br><a href="' + esc(url) + '" target="_blank" rel="noopener">来源帖 ↗</a>' : "") +
+        "</div>";
+    }).join("") + "</div>";
+  return html;
+}
+
+/* WGS84 -> GCJ-02（中国境外原样返回） */
+function wgs2gcj(lat, lon){
+  var a = 6378245.0, ee = 0.00669342162296594323;
+  if (lon < 72.004 || lon > 137.8347 || lat < 0.8293 || lat > 55.8271) return { lat:lat, lon:lon };
+  function tLat(x, y){
+    var r = -100 + 2*x + 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+    r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+    r += (20*Math.sin(y*Math.PI) + 40*Math.sin(y/3*Math.PI)) * 2/3;
+    r += (160*Math.sin(y/12*Math.PI) + 320*Math.sin(y*Math.PI/30)) * 2/3;
+    return r;
+  }
+  function tLon(x, y){
+    var r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+    r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+    r += (20*Math.sin(x*Math.PI) + 40*Math.sin(x/3*Math.PI)) * 2/3;
+    r += (150*Math.sin(x/12*Math.PI) + 300*Math.sin(x/30*Math.PI)) * 2/3;
+    return r;
+  }
+  var dLat = tLat(lon - 105, lat - 35), dLon = tLon(lon - 105, lat - 35);
+  var rad = lat / 180 * Math.PI;
+  var magic = 1 - ee * Math.sin(rad) * Math.sin(rad);
+  var sqrtMagic = Math.sqrt(magic);
+  dLat = dLat * 180 / ((a * (1 - ee)) / (magic * sqrtMagic) * Math.PI);
+  dLon = dLon * 180 / (a / sqrtMagic * Math.cos(rad) * Math.PI);
+  return { lat: lat + dLat, lon: lon + dLon };
+}
+function merc(lat, lon){ /* 归一化 Web Mercator 坐标 0..1 */
+  var la = Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI / 180;
+  return { x: (lon + 180) / 360, y: (1 - Math.log(Math.tan(la) + 1/Math.cos(la)) / Math.PI) / 2 };
+}
+function drawNotamMap(canvas, l){
+  var notam = l.notam || {};
+  var notices = arr(notam.notices);
+  var pad = (isNum(notam.padLat) && isNum(notam.padLon))
+    ? wgs2gcj(notam.padLat, notam.padLon) : null;
+  var refLon = pad ? pad.lon : 0;
+  function normLon(lon){ /* 以发射场经度为基准处理跨日界线 */
+    while (lon - refLon > 180) lon -= 360;
+    while (lon - refLon < -180) lon += 360;
+    return lon;
+  }
+  function conv(p){
+    var g = wgs2gcj(p.lat, p.lon);
+    return { lat: g.lat, lon: normLon(g.lon) };
+  }
+  var zones = [], circles = [], centers = [];
+  notices.forEach(function(n){
+    arr(n.zones).forEach(function(zone){
+      var pts = arr(zone).filter(function(p){ return p && isNum(p.lat) && isNum(p.lon); }).map(conv);
+      if (pts.length >= 2){
+        zones.push(pts);
+        var c = pts.reduce(function(s,p){ return { lat:s.lat+p.lat/pts.length, lon:s.lon+p.lon/pts.length }; }, {lat:0,lon:0});
+        centers.push(c);
+      }
+    });
+    arr(n.circles).forEach(function(c){
+      if (c && isNum(c.lat) && isNum(c.lon)){
+        var cc = conv(c);
+        circles.push({ lat:cc.lat, lon:cc.lon, radiusKm: isNum(c.radiusKm) ? c.radiusKm : 10 });
+        centers.push(cc);
+      }
+    });
+  });
+  if (!pad && !centers.length) return;
+  if (!pad) pad = centers[0];
+
+  /* 推测航迹：发射场 -> 各危险区中心（按距离）-> 沿方向外推 */
+  var sorted = centers.slice().sort(function(a,b){
+    var da = Math.pow(a.lat-pad.lat,2) + Math.pow(a.lon-pad.lon,2);
+    var db = Math.pow(b.lat-pad.lat,2) + Math.pow(b.lon-pad.lon,2);
+    return da - db;
+  });
+  var track = [pad].concat(sorted);
+  if (sorted.length){
+    var last = sorted[sorted.length-1];
+    var prev = track.length > 1 ? track[track.length-2] : pad;
+    track.push({ lat: last.lat + (last.lat - prev.lat) * 0.35,
+                 lon: last.lon + (last.lon - prev.lon) * 0.35 });
+  }
+
+  /* 收集全部点定范围 */
+  var all = [pad].concat(track);
+  zones.forEach(function(z){ all = all.concat(z); });
+  circles.forEach(function(c){
+    var dLat = c.radiusKm / 111.32;
+    var dLon = c.radiusKm / (111.32 * Math.max(0.2, Math.cos(c.lat * Math.PI/180)));
+    all.push({lat:c.lat+dLat, lon:c.lon}, {lat:c.lat-dLat, lon:c.lon},
+             {lat:c.lat, lon:c.lon+dLon}, {lat:c.lat, lon:c.lon-dLon});
+  });
+  var W = canvas.width, H = canvas.height, PADPX = 56;
+  var pts = all.map(function(p){ return merc(p.lat, p.lon); });
+  var minX = Math.min.apply(null, pts.map(function(p){return p.x;}));
+  var maxX = Math.max.apply(null, pts.map(function(p){return p.x;}));
+  var minY = Math.min.apply(null, pts.map(function(p){return p.y;}));
+  var maxY = Math.max.apply(null, pts.map(function(p){return p.y;}));
+  if (maxX - minX < 1e-6){ minX -= 5e-4; maxX += 5e-4; }
+  if (maxY - minY < 1e-6){ minY -= 5e-4; maxY += 5e-4; }
+  var scale = Math.min((W - PADPX*2) / (maxX - minX), (H - PADPX*2) / (maxY - minY));
+  var zoom = Math.max(2, Math.min(12, Math.floor(Math.log2(scale / 256))));
+  var worldPx = 256 * Math.pow(2, zoom);
+  /* 用整数 zoom 的世界像素重算缩放，保持瓦片对齐 */
+  var cx = (minX + maxX) / 2 * worldPx, cy = (minY + maxY) / 2 * worldPx;
+  var fit = Math.min((W - PADPX*2) / ((maxX-minX) * worldPx), (H - PADPX*2) / ((maxY-minY) * worldPx));
+  /* fit>=1 时可放大显示（瓦片拉伸），但限制避免过糊；fit<1 时缩小 */
+  fit = Math.min(fit, 2.2);
+  function proj(p){
+    var m = merc(p.lat, p.lon);
+    return { x: W/2 + (m.x * worldPx - cx) * fit, y: H/2 + (m.y * worldPx - cy) * fit };
+  }
+
+  var ctx = canvas.getContext("2d");
+  var tileImgs = [], tilesTotal = 0, tilesLoaded = 0, tilesFailed = 0, tilesDone = false;
+
+  function drawOverlays(){
+    /* 危险区多边形 */
+    zones.forEach(function(zone, i){
+      ctx.beginPath();
+      zone.forEach(function(p, j){
+        var q = proj(p);
+        if (j === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(230,40,40,0.28)"; ctx.fill();
+      ctx.strokeStyle = "rgba(200,20,20,0.95)"; ctx.lineWidth = 2; ctx.stroke();
+    });
+    /* 危险区圆形 */
+    circles.forEach(function(c){
+      var center = proj(c);
+      var dLat = c.radiusKm / 111.32;
+      var top = proj({ lat: c.lat + dLat, lon: c.lon });
+      var dLon = c.radiusKm / (111.32 * Math.max(0.2, Math.cos(c.lat * Math.PI/180)));
+      var right = proj({ lat: c.lat, lon: c.lon + dLon });
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y, Math.abs(right.x-center.x), Math.abs(center.y-top.y), 0, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(230,40,40,0.28)"; ctx.fill();
+      ctx.strokeStyle = "rgba(200,20,20,0.95)"; ctx.lineWidth = 2; ctx.stroke();
+    });
+    /* 推测航迹虚线 */
+    if (track.length > 1){
+      ctx.beginPath();
+      track.forEach(function(p, j){
+        var q = proj(p);
+        if (j === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+      });
+      ctx.setLineDash([9, 7]);
+      ctx.strokeStyle = "#111"; ctx.lineWidth = 2.6; ctx.stroke();
+      ctx.setLineDash([]);
+      /* 箭头 */
+      var a = proj(track[track.length-2]), b = proj(track[track.length-1]);
+      var ang = Math.atan2(b.y-a.y, b.x-a.x);
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - 15*Math.cos(ang-0.42), b.y - 15*Math.sin(ang-0.42));
+      ctx.lineTo(b.x - 15*Math.cos(ang+0.42), b.y - 15*Math.sin(ang+0.42));
+      ctx.closePath(); ctx.fillStyle = "#111"; ctx.fill();
+    }
+    /* 标签 */
+    ctx.font = "600 15px sans-serif";
+    function label(text, x, y, color){
+      ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,0.88)";
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = color || "#12203a";
+      ctx.fillText(text, x, y);
+    }
+    var pq = proj(pad);
+    ctx.beginPath(); ctx.arc(pq.x, pq.y, 6, 0, Math.PI*2);
+    ctx.fillStyle = "#ff7a1a"; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = "#fff"; ctx.stroke();
+    label(notam.padLabel || l.padName || "发射场", pq.x + 11, pq.y - 9);
+    centers.forEach(function(c, i){
+      var q = proj(c);
+      ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, Math.PI*2);
+      ctx.fillStyle = "#c81414"; ctx.fill();
+      var nearPad = Math.hypot(q.x - pq.x, q.y - pq.y) < 20;
+      label("危险区" + (i+1), q.x + 9, nearPad ? q.y + 22 : q.y + 5, "#a01010");
+    });
+    /* 非官方推测航迹标注 */
+    ctx.fillStyle = "rgba(10,16,36,0.78)";
+    var tag = "非官方推测航迹";
+    ctx.font = "700 15px sans-serif";
+    var tw = ctx.measureText(tag).width;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(12, 12, tw + 22, 32, 8); else ctx.rect(12, 12, tw + 22, 32);
+    ctx.fill();
+    ctx.fillStyle = "#ffd9a0";
+    ctx.fillText(tag, 23, 34);
+    /* 指北针 */
+    var nx = W - 34, ny = 42;
+    ctx.beginPath();
+    ctx.moveTo(nx, ny - 20); ctx.lineTo(nx + 8, ny + 10); ctx.lineTo(nx, ny + 3); ctx.lineTo(nx - 8, ny + 10);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(10,16,36,0.85)"; ctx.fill();
+    ctx.font = "700 14px sans-serif"; ctx.fillStyle = "#12203a";
+    ctx.lineWidth = 3.4; ctx.strokeStyle = "rgba(255,255,255,0.88)";
+    ctx.strokeText("北", nx - 7, ny + 30);
+    ctx.fillText("北", nx - 7, ny + 30);
+    /* 左下底图署名 / 右下水印 */
+    ctx.font = "13px sans-serif";
+    ctx.lineWidth = 3.4; ctx.strokeStyle = "rgba(255,255,255,0.85)";
+    ctx.strokeText("底图：高德地图", 12, H - 13);
+    ctx.fillStyle = "#33415e"; ctx.fillText("底图：高德地图", 12, H - 13);
+    ctx.font = "italic 700 17px sans-serif";
+    var wm = "@Longli";
+    var ww = ctx.measureText(wm).width;
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,0.85)";
+    ctx.strokeText(wm, W - ww - 13, H - 13);
+    ctx.fillStyle = "rgba(18,32,58,0.9)";
+    ctx.fillText(wm, W - ww - 13, H - 13);
+    if (tilesDone && tilesLoaded === 0){
+      ctx.font = "600 14px sans-serif";
+      var msg = "底图没加载出来，已使用纯色底图";
+      var mw = ctx.measureText(msg).width;
+      ctx.fillStyle = "rgba(10,16,36,0.78)";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect((W-mw)/2 - 12, H - 52, mw + 24, 30, 8);
+      else ctx.rect((W-mw)/2 - 12, H - 52, mw + 24, 30);
+      ctx.fill();
+      ctx.fillStyle = "#ffd9a0";
+      ctx.fillText(msg, (W-mw)/2, H - 31);
+    }
+  }
+  function drawBase(){
+    ctx.fillStyle = "#dfe7ee";
+    ctx.fillRect(0, 0, W, H);
+    tileImgs.forEach(function(t){
+      if (t.ok) ctx.drawImage(t.img, t.dx, t.dy, t.size, t.size);
+    });
+    drawOverlays();
+  }
+  drawBase();
+
+  /* 高德瓦片 */
+  var nTiles = Math.pow(2, zoom);
+  var left = cx - (W/2) / fit, right = cx + (W/2) / fit;
+  var top = cy - (H/2) / fit, bottom = cy + (H/2) / fit;
+  var tx0 = Math.floor(left / 256), tx1 = Math.floor(right / 256);
+  var ty0 = Math.max(0, Math.floor(top / 256)), ty1 = Math.min(nTiles - 1, Math.floor(bottom / 256));
+  for (var tx = tx0; tx <= tx1; tx++){
+    for (var ty = ty0; ty <= ty1; ty++){
+      (function(tx, ty){
+        var wrappedX = ((tx % nTiles) + nTiles) % nTiles;
+        var server = 1 + (Math.abs(tx + ty) % 4);
+        var url = "https://webrd0" + server + ".is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8" +
+                  "&x=" + wrappedX + "&y=" + ty + "&z=" + zoom;
+        var entry = { img: new Image(), ok: false,
+          dx: W/2 + (tx*256 - cx) * fit, dy: H/2 + (ty*256 - cy) * fit, size: 256 * fit };
+        tileImgs.push(entry);
+        tilesTotal++;
+        entry.img.onload = function(){
+          entry.ok = true; tilesLoaded++;
+          if (tilesLoaded + tilesFailed >= tilesTotal) tilesDone = true;
+          drawBase();
+        };
+        entry.img.onerror = function(){
+          tilesFailed++;
+          if (tilesLoaded + tilesFailed >= tilesTotal){ tilesDone = true; drawBase(); }
+        };
+        entry.img.src = url;
+      })(tx, ty);
+    }
+  }
+  if (!tilesTotal){ tilesDone = true; drawBase(); }
+}
+function initDetailExtras(l){
+  var article = document.querySelector('article.launch[data-id="' + CSS.escape(String(l.id)) + '"]');
+  if (!article) return;
+  var canvas = article.querySelector("canvas.map-canvas");
+  if (canvas && l.notam && !canvas.dataset.drawn){
+    canvas.dataset.drawn = "1";
+    try { drawNotamMap(canvas, l); } catch (e) { /* 地图失败不影响其余详情 */ }
+  }
+}
+
+/* ============ 交互 ============ */
+$("tabUpcoming").addEventListener("click", function(){ setTab("upcoming"); });
+$("tabLaunched").addEventListener("click", function(){ setTab("launched"); });
+function setTab(tab){
+  state.tab = tab;
+  $("tabUpcoming").classList.toggle("active", tab === "upcoming");
+  $("tabLaunched").classList.toggle("active", tab === "launched");
+  renderList();
+}
+$("filterBtn").addEventListener("click", function(){
+  var panel = $("filterPanel");
+  var open = panel.classList.toggle("open");
+  $("filterBtn").setAttribute("aria-expanded", open ? "true" : "false");
+});
+$("fRange").addEventListener("change", function(){ state.range = Number(this.value) || 0; updateFilterBadge(); renderList(); });
+$("fCategory").addEventListener("change", function(){ state.category = this.value; updateFilterBadge(); renderList(); });
+$("fCountry").addEventListener("change", function(){ state.country = this.value; updateFilterBadge(); renderList(); });
+$("fSearch").addEventListener("input", function(){ state.query = this.value.trim(); updateFilterBadge(); renderList(); });
+
+$("list").addEventListener("click", function(ev){
+  var head = ev.target.closest ? ev.target.closest(".launch-head") : null;
+  if (!head) return;
+  var article = head.closest("article.launch");
+  var id = article.getAttribute("data-id");
+  var l = null;
+  for (var i = 0; i < state.launches.length; i++){
+    if (String(state.launches[i].id) === String(id)){ l = state.launches[i]; break; }
+  }
+  if (!l) return;
+  if (state.expanded[id]){
+    delete state.expanded[id];
+    article.classList.remove("open");
+    head.setAttribute("aria-expanded", "false");
+    article.querySelector(".detail").innerHTML = "";
+  } else {
+    state.expanded[id] = true;
+    article.classList.add("open");
+    head.setAttribute("aria-expanded", "true");
+    article.querySelector(".detail").innerHTML = detailHtml(l);
+    initDetailExtras(l);
+  }
+});
+
+/* ============ 加载 ============ */
+function showLoading(){
+  $("list").innerHTML = '<div class="state-box"><div class="spinner"></div>正在加载发射日程…</div>';
+  $("resultCount").textContent = "";
+}
+function showError(){
+  $("list").innerHTML = '<div class="state-box">数据加载失败，可能是网络或接口暂时不可用。<br>' +
+    "页面已自动重试过一次，请稍后重新打开本页再试。</div>";
+  $("resultCount").textContent = "";
+}
+function fetchSchedule(){
+  return fetch("/api/schedule", { headers: { "Accept": "application/json" } })
+    .then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+}
+function load(){
+  showLoading();
+  renderUpdateTimes(null);
+  fetchSchedule()
+    .catch(function(){
+      return new Promise(function(resolve){ setTimeout(resolve, 2000); }).then(fetchSchedule);
+    })
+    .then(function(data){
+      state.launches = arr(data && data.launches);
+      state.loaded = true;
+      renderUpdateTimes(data || {});
+      state.nextLaunch = pickNext(state.launches);
+      renderNext();
+      buildFilterOptions();
+      updateFilterBadge();
+      renderList();
+    })
+    .catch(function(){
+      state.loaded = false;
+      showError();
+    });
+}
+load();
+</script>
+</body>
+</html>
