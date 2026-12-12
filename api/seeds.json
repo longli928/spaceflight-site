@@ -67,19 +67,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": null,
-    "photoSourceUrl": null,
-    "photoUrl": null,
+    "photoCredit": "新华社发（汪江波 摄）",
+    "photoSourceUrl": "https://www.news.cn/20261111/f62e737993404c6aa3ba9246a6118598/c.html",
+    "photoUrl": "https://www.news.cn/20261111/f62e737993404c6aa3ba9246a6118598/7hz6dXE2pbr9GsQW.jpg",
     "purposeZh": "探路者卫星开展载荷技术在轨验证；其中 B/C/D 星在 600 公里太阳同步晨昏轨道组成编队分布式低频干涉测量系统",
     "reports": [
      {
-      "atDate": null,
-      "atMs": null,
+      "atDate": "2026-11-11",
+      "atMs": 1794398763000,
       "by": null,
-      "comment": "中国科学院微小卫星创新研究院通报：2026年11月11日19时41分，长征二号丁运载火箭在酒泉卫星发射中心以一箭四星方式发射探路者卫星，卫星顺利进入预定轨道，发射取得圆满成功。探路者A–D星将开展载荷技术在轨验证，其中B/C/D星在600公里太阳同步晨昏轨道组成编队分布式低频干涉测量系统，设计寿命2年。",
+      "comment": "新华社酒泉11月11日电：11月11日19时41分，我国在酒泉卫星发射中心使用长征二号丁运载火箭，成功将探源计划探路者卫星发射升空，卫星顺利进入预定轨道，发射任务获得圆满成功。这次任务是长征系列运载火箭的第677次飞行。中科院微小卫星创新研究院通报补充：探路者A–D星将开展载荷技术在轨验证，B/C/D星在600公里太阳同步晨昏轨道组成编队分布式低频干涉测量系统，设计寿命2年。",
       "sourceKind": "gov",
-      "sourceName": "中国科学院微小卫星创新研究院",
-      "sourceUrl": "https://www.microsate.com/xwzx/yw/202611/t20261112_8308339.html"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261111/f62e737993404c6aa3ba9246a6118598/c.html"
      }
     ],
     "statusName": null
@@ -825,19 +825,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": "央视总台（CMG）",
-    "photoSourceUrl": "https://peoplesdaily.pdnews.cn/china/er/30053592792",
-    "photoUrl": "https://cdnpdcontent.aikan.pdnews.cn/pdbj-20261119/image/crawler/92195de1c91745f8b5821adde0e6a9ad.jpg",
+    "photoCredit": "新华社发（王亚鹏 摄）",
+    "photoSourceUrl": "https://www.news.cn/20261119/402c57b6e99d489a932493ea03bf13c0/c.html",
+    "photoUrl": "https://www.news.cn/20261119/402c57b6e99d489a932493ea03bf13c0/cYqhpQX38xphugsM.jpeg",
     "purposeZh": null,
     "reports": [
      {
       "atDate": "2026-11-19",
-      "atMs": null,
+      "atMs": 1795043838000,
       "by": null,
-      "comment": "中国国家航天局通报：北京时间2026年11月19日6时51分，我国在太原卫星发射中心使用长征二号丁运载火箭，成功将实践二十四号卫星送入预定轨道，发射任务取得圆满成功。此次任务是长征系列运载火箭的第678次飞行。",
+      "comment": "新华社太原11月19日电：11月19日6时51分，我国在太原卫星发射中心使用长征二号丁运载火箭，成功将实践二十四号卫星发射升空，卫星顺利进入预定轨道，发射任务获得圆满成功。这次任务是长征系列运载火箭的第678次飞行。卫星用途新华社未公布。",
       "sourceKind": "gov",
-      "sourceName": "中国国家航天局",
-      "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758838/c10813940/content.html"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261119/402c57b6e99d489a932493ea03bf13c0/c.html"
      }
     ],
     "statusName": null
@@ -914,19 +914,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": "新华社",
-    "photoSourceUrl": "https://peoplesdaily.pdnews.cn/china/er/30053609414",
-    "photoUrl": "https://cdnpdcontent.aikan.pdnews.cn/pdbj-20261121/image/content/db8a5c765fb24f5c8e9543dd3b0c1a49.jpeg?x-oss-process=image/resize,l_850/auto-orient,1/quality,q_95/format,jpg",
+    "photoCredit": "新华社记者杨冠宇 摄",
+    "photoSourceUrl": "https://www.news.cn/20261120/da600aa6b4e94c90a93b2dd59f9081f3/c.html",
+    "photoUrl": "https://www.news.cn/20261120/da600aa6b4e94c90a93b2dd59f9081f3/BNRXX81eIICosAbP.jpg",
     "purposeZh": "卫星互联网低轨通信星座组网",
     "reports": [
      {
-      "atDate": null,
-      "atMs": 1795252955000,
+      "atDate": "2026-11-20",
+      "atMs": 1795182168000,
       "by": null,
-      "comment": "新华社海南文昌11月20日电：北京时间11月20日19时59分，长征八号甲运载火箭在海南商业航天发射场点火升空，成功将卫星互联网低轨30组卫星送入预定轨道，发射任务取得圆满成功。",
+      "comment": "新华社海南文昌11月20日电：11月20日19时59分，我国在海南商业航天发射场使用长征八号甲运载火箭，成功将卫星互联网低轨30组卫星发射升空，卫星顺利进入预定轨道，发射任务获得圆满成功。",
       "sourceKind": "gov",
-      "sourceName": "新华社（人民日报）",
-      "sourceUrl": "https://peoplesdaily.pdnews.cn/china/er/30053609414"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261120/da600aa6b4e94c90a93b2dd59f9081f3/c.html"
      }
     ],
     "statusName": null
@@ -2325,19 +2325,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": null,
-    "photoSourceUrl": null,
-    "photoUrl": null,
+    "photoCredit": "新华社发（汪江波 摄）",
+    "photoSourceUrl": "https://www.news.cn/20261125/6cd1bfb2c62346d09b002ba4dd502b2a/c.html",
+    "photoUrl": "https://www.news.cn/20261125/6cd1bfb2c62346d09b002ba4dd502b2a/zhWoYTNWcB3NfE1t.jpg",
     "purposeZh": "载人飞行：将航天员乘组送往中国空间站并对接天和核心舱",
     "reports": [
      {
-      "atDate": null,
-      "atMs": 1795654032000,
+      "atDate": "2026-11-25",
+      "atMs": 1795600364000,
       "by": null,
-      "comment": "据中国载人航天工程办公室消息、新华社报道：北京时间2026年11月25日8时18分，长征二号F遥二十四运载火箭在酒泉卫星发射中心点火发射神舟二十四号载人飞船，约10分钟后船箭分离、飞船进入预定轨道，航天员乘组汤洪波、武毅和巴基斯坦载荷专家穆罕默德·齐尚·阿里状态良好，发射取得圆满成功。飞船入轨后于11时56分成功对接天和核心舱前向端口（历时约3.5小时），14时35分神舟二十三号乘组打开舱门迎接，中国空间站首次迎来外籍航天员。",
+      "comment": "新华社酒泉11月25日电：11月25日8时18分，长征二号F遥二十四运载火箭在酒泉卫星发射中心点火发射神舟二十四号载人飞船，约10分钟后船箭分离、飞船进入预定轨道，航天员汤洪波、武毅和巴基斯坦载荷专家穆罕默德·齐尚·阿里状态良好，发射取得圆满成功。11时56分飞船成功对接天和核心舱前向端口，14时35分神舟二十三号乘组打开舱门迎接，中国空间站首次迎来外籍航天员。",
       "sourceKind": "gov",
-      "sourceName": "新华社（人民日报）",
-      "sourceUrl": "https://peoplesdaily.pdnews.cn/tech/er/30053637718"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261125/6cd1bfb2c62346d09b002ba4dd502b2a/c.html"
      }
     ],
     "statusName": null
@@ -2508,13 +2508,13 @@
     "purposeZh": "主要用于科学试验、国土资源普查、农产品估产和防灾减灾",
     "reports": [
      {
-      "atDate": null,
-      "atMs": 1795694618000,
+      "atDate": "2026-11-26",
+      "atMs": 1795687356000,
       "by": null,
-      "comment": "新华社西昌11月26日电：北京时间11月26日17时38分，长征二号丁运载火箭在西昌卫星发射中心点火升空，成功将遥感四十九号01组卫星送入预定轨道；该组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾。此次任务是长征系列运载火箭的第681次飞行。",
+      "comment": "新华社西昌11月26日电：11月26日17时38分，我国在西昌卫星发射中心使用长征二号丁运载火箭，成功将遥感四十九号01组卫星发射升空，卫星顺利进入预定轨道，发射任务获得圆满成功。该组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域。这次任务是长征系列运载火箭的第681次飞行。",
       "sourceKind": "gov",
-      "sourceName": "新华社（人民日报）",
-      "sourceUrl": "https://peoplesdaily.pdnews.cn/china/er/30053643822"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261126/a0282f982c184654872225d3ccb64539/c.html"
      }
     ],
     "statusName": null
@@ -2688,19 +2688,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": "新华社",
-    "photoSourceUrl": "http://chinaview.cn/20261127/c52f32fc5aa04bd28cdc63b5a63ee925/c.html",
-    "photoUrl": "http://chinaview.cn/20261127/wPeRPElTneO2Ojjo.jpeg",
+    "photoCredit": "新华社发（王亚鹏 摄）",
+    "photoSourceUrl": "https://www.news.cn/20261127/d7a6731c4fda493998347b3194b9074d/c.html",
+    "photoUrl": "https://www.news.cn/20261127/d7a6731c4fda493998347b3194b9074d/ONTLSmupjmogPMsA.jpeg",
     "purposeZh": "主要用于国土普查、农产品估产和防灾减灾",
     "reports": [
      {
       "atDate": "2026-11-27",
-      "atMs": null,
+      "atMs": 1795786545000,
       "by": null,
-      "comment": "新华社太原11月27日电：北京时间11月27日21时05分，长征六号甲运载火箭在太原卫星发射中心点火升空，成功将遥感五十号04星送入预定轨道，发射任务取得圆满成功；该星主要用于国土普查、农产品估产和防灾减灾。此次任务是长征系列运载火箭的第682次飞行。",
+      "comment": "新华社太原11月27日电：11月27日21时05分，我国在太原卫星发射中心使用长征六号改运载火箭，成功将遥感五十号04星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。该星主要用于国土普查、农作物估产和防灾减灾等领域。这次任务是长征系列运载火箭的第682次飞行。",
       "sourceKind": "gov",
-      "sourceName": "新华社",
-      "sourceUrl": "http://chinaview.cn/20261127/c52f32fc5aa04bd28cdc63b5a63ee925/c.html"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261127/d7a6731c4fda493998347b3194b9074d/c.html"
      }
     ],
     "statusName": null
@@ -2769,19 +2769,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": "新华社",
-    "photoSourceUrl": "http://www.81.cn/yw_208727/16502666.html",
-    "photoUrl": "http://www.81.cn/yw_208727/_attachment/2026/11/29/16502666_8d4d5e9593b1dc70c7de9a85122b5219.jpeg",
+    "photoCredit": "新华社发（王亚鹏 摄）",
+    "photoSourceUrl": "https://www.news.cn/tech/20261129/607dbce17bf640bab3823dee8deb9d37/c.html",
+    "photoUrl": "https://www.news.cn/tech/20261129/607dbce17bf640bab3823dee8deb9d37/2Liw3RIBBZqfTGbF.jpeg",
     "purposeZh": null,
     "reports": [
      {
       "atDate": "2026-11-29",
-      "atMs": null,
+      "atMs": 1795926734000,
       "by": null,
-      "comment": "新华社太原11月29日电（中国军网刊发）：北京时间11月29日11时53分，长征六号丙遥三运载火箭在太原卫星发射中心点火升空，将天基云科技术验证01/02星和中科卫星12/13星共4颗卫星送入预定轨道，发射任务取得圆满成功。此次任务是长征系列运载火箭的第683次飞行。",
+      "comment": "新华社太原11月29日电：11月29日11时53分，长征六号丙遥三运载火箭在太原卫星发射中心发射升空，将天基云技术验证01星、02星，中科卫星12星、13星共4颗卫星送入预定轨道，飞行试验任务取得圆满成功。这次任务是长征系列运载火箭的第683次飞行。",
       "sourceKind": "gov",
-      "sourceName": "新华社（中国军网）",
-      "sourceUrl": "http://www.81.cn/yw_208727/16502666.html"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/tech/20261129/607dbce17bf640bab3823dee8deb9d37/c.html"
      }
     ],
     "statusName": null
@@ -3298,19 +3298,19 @@
    "provider": "中科宇航",
    "result": {
     "description": null,
-    "photoCredit": null,
-    "photoSourceUrl": null,
-    "photoUrl": null,
+    "photoCredit": "新华社发（中科宇航供图）",
+    "photoSourceUrl": "https://www.news.cn/20261201/b068596d8c43420f9fa47209644e813a/c.html",
+    "photoUrl": "https://www.news.cn/20261201/b068596d8c43420f9fa47209644e813a/gfsuYBHFEtDtKof6.jpg",
     "purposeZh": "开展低轨高精度导航增强技术试验",
     "reports": [
      {
-      "atDate": null,
-      "atMs": null,
+      "atDate": "2026-12-01",
+      "atMs": 1796091495000,
       "by": null,
-      "comment": "中科宇航通报：北京时间2026年12月1日9时49分，力箭一号遥十七运载火箭在广东外海海域点火升空，将天罡系统01组3颗卫星精确送入1100公里以上太阳同步轨道，发射任务取得圆满成功；这是力箭一号首次海上发射。3颗卫星将开展低轨高精度导航增强技术试验。",
-      "sourceKind": "operator",
-      "sourceName": "中科宇航（CAS Space）",
-      "sourceUrl": "https://www.cas-space.com/article/632.html"
+      "comment": "新华社广东阳江12月1日电：12月1日9时49分，我国在广东阳江附近海域使用力箭一号遥十七运载火箭，成功将天罡系统01组卫星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。人民网报道补充：这是力箭一号首次海上机动发射、第17次飞行，卫星主要用于基于低轨卫星的高精度导航增强试验。",
+      "sourceKind": "gov",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261201/b068596d8c43420f9fa47209644e813a/c.html"
      }
     ],
     "statusName": null
@@ -3395,19 +3395,19 @@
    "provider": "ExPace",
    "result": {
     "description": null,
-    "photoCredit": "He Gaobing",
-    "photoSourceUrl": "https://peoplesdaily.pdnews.cn/tech/er/30053685939",
-    "photoUrl": "https://cdnpdcontent.aikan.pdnews.cn/pdbj-20261202/image/content/9f93ee8c891048f6a39f8fb8bd41e2f0.jpeg?v=28",
+    "photoCredit": "新华社发（汪江波 摄）",
+    "photoSourceUrl": "https://www.news.cn/20261202/10487bb9703a447e839197b087320495/c.html",
+    "photoUrl": "https://www.news.cn/20261202/10487bb9703a447e839197b087320495/dDe11erPTv8Gud13.jpeg",
     "purposeZh": "迪迩六号、迪迩十一号组成的空间实验综合体",
     "reports": [
      {
-      "atDate": null,
-      "atMs": 1796223214000,
+      "atDate": "2026-12-02",
+      "atMs": 1796214719000,
       "by": null,
-      "comment": "新华社酒泉12月2日电：北京时间12月2日19时56分，快舟十一号遥十运载火箭在酒泉卫星发射中心点火升空，成功将由迪迩六号、迪迩十一号组成的空间实验综合体送入预定轨道，发射任务取得圆满成功。",
+      "comment": "新华社酒泉12月2日电：12月2日19时56分，我国在酒泉卫星发射中心使用快舟十一号遥十运载火箭，成功将迪迩六号、迪迩十一号空间试验器组合体发射升空，组合体顺利进入预定轨道，发射任务取得圆满成功。",
       "sourceKind": "gov",
-      "sourceName": "新华社（人民日报）",
-      "sourceUrl": "https://peoplesdaily.pdnews.cn/tech/er/30053685939"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261202/10487bb9703a447e839197b087320495/c.html"
      }
     ],
     "statusName": null
@@ -4772,19 +4772,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": "新华社",
-    "photoSourceUrl": "http://chinaview.cn/20261210/1a335567d5dc4bbfae53907b25303a03/c.html",
-    "photoUrl": "http://chinaview.cn/20261210/1a335567d5dc4bbfae53907b25303a03/7588376b58424325a325e290868097ce.jpg",
+    "photoCredit": "新华社发（汪江波 摄）",
+    "photoSourceUrl": "https://www.news.cn/20261210/014d08bb859244279af6c1a5439247a1/c.html",
+    "photoUrl": "https://www.news.cn/20261210/014d08bb859244279af6c1a5439247a1/N47t9qp7sj2LFTof.jpeg",
     "purposeZh": "主要用于科学试验、国土资源普查、农产品估产和防灾减灾",
     "reports": [
      {
       "atDate": "2026-12-10",
-      "atMs": null,
+      "atMs": 1796861322000,
       "by": null,
-      "comment": "新华社酒泉12月10日电：北京时间12月10日7时27分，长征四号乙运载火箭在酒泉卫星发射中心点火升空，成功将遥感五十六号22至27星共6颗卫星送入预定轨道；该组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾。此次任务是长征系列运载火箭的第684次飞行。",
+      "comment": "新华社酒泉12月10日电：12月10日7时27分，我国在酒泉卫星发射中心使用长征四号乙运载火箭，成功将遥感五十六号22-27星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。该组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域。这次任务是长征系列运载火箭的第684次飞行。",
       "sourceKind": "gov",
-      "sourceName": "新华社",
-      "sourceUrl": "http://chinaview.cn/20261210/1a335567d5dc4bbfae53907b25303a03/c.html"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261210/014d08bb859244279af6c1a5439247a1/c.html"
      }
     ],
     "statusName": null
@@ -4865,19 +4865,19 @@
    "provider": "中国航天科技集团",
    "result": {
     "description": null,
-    "photoCredit": "新华社（董萌 摄）",
-    "photoSourceUrl": "http://chinaview.cn/20261211/899e4ee80b604d02b8abdf1c9d73285a/c.html",
-    "photoUrl": "http://chinaview.cn/20261211/153ccb4aa9dd42878f7c7ca02deb97a0.jpg",
+    "photoCredit": "新华社发（董萌 摄）",
+    "photoSourceUrl": "https://www.news.cn/tech/20261211/7f631a18280e413d93732bccb54b21af/c.html",
+    "photoUrl": "https://www.news.cn/tech/20261211/7f631a18280e413d93732bccb54b21af/b01287851d11441aa12a12fababb3a97.jpg",
     "purposeZh": "高分辨率立体测图业务卫星，与在轨的高分七号 01 星组网运行",
     "reports": [
      {
-      "atDate": null,
-      "atMs": 1796965695000,
+      "atDate": "2026-12-11",
+      "atMs": 1796960346000,
       "by": null,
-      "comment": "新华社太原12月11日电：北京时间12月11日11时11分，长征四号乙运载火箭在太原卫星发射中心点火升空，成功将高分七号02星送入预定轨道，发射任务取得圆满成功。高分七号02星是高分辨率立体测图业务卫星，由中国航天科技集团五院研制，将与在轨的高分七号01星组网运行。此次任务是长征系列运载火箭的第685次飞行。",
+      "comment": "新华社太原12月11日电：12月11日11时11分，我国在太原卫星发射中心使用长征四号乙运载火箭，成功将高分七号02星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。这次任务是长征系列运载火箭的第685次飞行。高分七号02星是高分辨率立体测图业务卫星，将与在轨的高分七号01星组网运行。",
       "sourceKind": "gov",
-      "sourceName": "新华社",
-      "sourceUrl": "http://www.chinaview.cn/20261211/3fe15e82ca104e238ff16e5b202413ea/c.html"
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/tech/20261211/7f631a18280e413d93732bccb54b21af/c.html"
      }
     ],
     "statusName": null
