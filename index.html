@@ -1144,12 +1144,12 @@ function showLoading(){
   $("resultCount").textContent = "";
 }
 function showError(){
-  $("list").innerHTML = '<div class="state-box">数据加载失败，可能是网络或接口暂时不可用。<br>' +
+  $("list").innerHTML = '<div class="state-box">数据加载失败，可能是网络暂时不可用。<br>' +
     "页面已自动重试过一次，请稍后重新打开本页再试。</div>";
   $("resultCount").textContent = "";
 }
 function fetchSchedule(){
-  return fetch("/api/schedule", { headers: { "Accept": "application/json" } })
+  return fetch("/data.json", { headers: { "Accept": "application/json" } })
     .then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();

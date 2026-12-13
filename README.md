@@ -5,16 +5,21 @@ Muse 空间「航天活动日程表预告」的 Vercel 外网版，部署到 spa
 ## 文件
 
 - `index.html` — 前端单文件（内联 CSS/JS）
-- `api/schedule.js` — serverless 函数，抓取并合并数据
+- `data.json` — 定时生成的静态发射数据，前端只读它
+- `scripts/generate.mjs` + `scripts/schedule-core.mjs` — 定时抓取合并、生成 data.json
+- `.github/workflows/refresh.yml` — 每 2 小时整点定时生成并提交 data.json
 - `api/seeds.json` — 种子数据（官媒通报、航行通告、中文译文、兜底快照）
 - `vercel.json` / `package.json` — 部署配置
 
 ## 数据怎么更新
 
-- **自动抓取**：`api/schedule.js` 抓 NASASpaceFlight 清单后端（api.nextspaceflight.com）的发射清单与详情，
-  并抓 Go4Liftoff（转载 Launch Library 2）补充发射窗口、徽章、航迹链接、更新、飞行计划、助推器。
-  响应带 CDN 缓存，缓存到期点对齐北京时间每 2 小时偶数整点（20:00、22:00、0:00…），
-  即数据每 2 小时刷新一次；源站抓取失败时返回种子快照兜底。
+- **自动更新（打开不触发）**：GitHub Actions 每 2 小时整点（北京时间偶数整点
+  20:00、22:00、0:00…）运行 `scripts/generate.mjs`，抓 NASASpaceFlight 清单后端
+  （api.nextspaceflight.com）的发射清单与详情，并抓 Go4Liftoff（转载 Launch Library 2）
+  补充发射窗口、徽章、航迹链接、更新、飞行计划、助推器，合并种子后写出静态
+  `data.json` 并提交回仓库，Vercel 随提交自动部署。访客打开页面只读静态
+  `data.json`，永远不触发抓取；页面「数据更新时间」= 上次定时生成时间，
+  「数据下一次更新」= 下个偶数整点。生成失败时保留旧 `data.json` 不覆盖。
 - **人工同步种子**：航行通告参数（NASASpaceFlight 论坛拦服务器抓取）和已发射的官媒结果通报/实拍
   靠 agent 查证后写入 `api/seeds.json`，随代码提交部署生效。中文译文也存在种子里，
   新发射无译文时先显示英文，同步后变中文。

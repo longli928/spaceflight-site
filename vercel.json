@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"functions":{"api/schedule.js":{"includeFiles":"api/seeds.json","maxDuration":300}},"headers":[{"headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}],"source":"/"}]}
+{"$schema": "https://openapi.vercel.sh/vercel.json", "framework": null, "headers": [{"headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}], "source": "/"}, {"headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}], "source": "/data.json"}]}
