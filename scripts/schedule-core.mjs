@@ -776,10 +776,10 @@ export async function buildSchedule() {
   return { launches, stats };
 }
 
-// 下一个偶数整点（北京时间 = UTC+8，奇偶与 UTC 整点一致）
+// 下一个偶数小时17分（Actions定时17分触发；北京时间=UTC+8，奇偶一致）
 export function nextEvenHourMs(now = Date.now()) {
   const hourIdx = Math.floor(now / 3600000);
   let next = hourIdx + 1;
   if (next % 2 !== 0) next += 1;
-  return next * 3600000;
+  return next * 3600000 + 17 * 60000;
 }
