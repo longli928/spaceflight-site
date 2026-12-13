@@ -793,7 +793,7 @@ export default async function handler(req, res) {
     const sMaxAge = Math.max(60, Math.floor((nextUpdateMs - now) / 1000));
     res.setHeader(
       'Cache-Control',
-      `public, s-maxage=${sMaxAge}, stale-while-revalidate=86400`,
+      `public, s-maxage=${sMaxAge}, stale-while-revalidate=120`,
     );
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.status(200).json({
@@ -805,7 +805,7 @@ export default async function handler(req, res) {
   } catch {
     res.setHeader(
       'Cache-Control',
-      'public, s-maxage=300, stale-while-revalidate=86400',
+      'public, s-maxage=300, stale-while-revalidate=120',
     );
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.status(200).json({
