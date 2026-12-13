@@ -382,9 +382,10 @@ var state = {
 /* ============ 顶部时间 ============ */
 function nextEvenHourBJ(fromMs){
   var p = bjParts(fromMs);
-  var base = Date.UTC(p.y, p.mo - 1, p.d, p.h, 0, 0) - 8 * 3600 * 1000;
-  var add = (p.h % 2 === 0) ? 2 : 1; /* 下一个偶数整点 */
-  return base + add * 3600 * 1000;
+  var base = Date.UTC(p.y, p.mo - 1, p.d, p.h, 17, 0) - 8 * 3600 * 1000;
+  if (base <= fromMs) base += ((p.h % 2 === 0) ? 2 : 1) * 3600 * 1000;
+  else if (p.h % 2 !== 0) base += 3600 * 1000;
+  return base;
 }
 function renderUpdateTimes(data){
   var upd = null;
@@ -393,7 +394,7 @@ function renderUpdateTimes(data){
     if (isNum(t)) upd = t;
   }
   $("updatedAt").textContent = "数据更新时间：" + (upd ? fmtBJ(upd) + "（北京时间）" : "—");
-  var nxt = (data && isNum(data.nextUpdateMs)) ? data.nextUpdateMs : nextEvenHourBJ(Date.now());
+  var nxt = nextEvenHourBJ(Date.now());
   $("nextUpdateAt").textContent = "数据下一次更新：" + fmtBJ(nxt) + "（北京时间）";
 }
 
