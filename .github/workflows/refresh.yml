@@ -1,0 +1,14 @@
+name: refresh-schedule-cache
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warm schedule cache
+        run: |
+          curl -s -o /dev/null -w "first %{http_code}\n" https://spaceflight.cc.cd/api/schedule
+          sleep 5
+          curl -s https://spaceflight.cc.cd/api/schedule | head -c 200
