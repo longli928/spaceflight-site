@@ -1,14 +1,31 @@
-name: refresh-schedule-cache
+name: refresh-schedule-data
 on:
   schedule:
     - cron: "0 */2 * * *"
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-schedule-data
+  cancel-in-progress: false
 jobs:
-  warm:
+  generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Warm schedule cache
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate data.json
+        run: node scripts/generate.mjs
+      - name: Commit data.json if changed
         run: |
-          curl -s -o /dev/null -w "first %{http_code}\n" https://spaceflight.cc.cd/api/schedule
-          sleep 5
-          curl -s https://spaceflight.cc.cd/api/schedule | head -c 200
+          if git diff --quiet -- data.json; then
+            echo "data.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "data: 定时更新发射日程 $(date -u +%FT%TZ)"
+          git push
