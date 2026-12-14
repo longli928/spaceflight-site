@@ -383,10 +383,9 @@ var state = {
 /* ============ 顶部时间 ============ */
 function nextEvenHourBJ(fromMs){
   var p = bjParts(fromMs);
-  var base = Date.UTC(p.y, p.mo - 1, p.d, p.h, 17, 0) - 8 * 3600 * 1000;
-  if (base <= fromMs) base += ((p.h % 2 === 0) ? 2 : 1) * 3600 * 1000;
-  else if (p.h % 2 !== 0) base += 3600 * 1000;
-  return base;
+  var cands = [17, 47].map(function(m){ return Date.UTC(p.y, p.mo - 1, p.d, p.h, m, 0) - 8 * 3600 * 1000; });
+  for (var i = 0; i < cands.length; i++) if (cands[i] > fromMs) return cands[i];
+  return cands[0] + 3600 * 1000;
 }
 function renderUpdateTimes(data){
   var upd = null;
