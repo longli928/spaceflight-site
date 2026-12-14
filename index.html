@@ -342,14 +342,15 @@ function timeLabelBJ(l){
   var c = coarseLabel(l.netMs, l.netPrecision, bjParts);
   return c || fmtBJFull(l.netMs);
 }
-function isLaunched(l){ return l.statusAbbrev === "Success" || l.statusAbbrev === "Failure"; }
+function isPastWindow(l){ return l.statusAbbrev === "Scheduled" && isNum(l.netMs) && (isNum(l.windowEndMs) ? l.windowEndMs : l.netMs) < Date.now(); }
+function isLaunched(l){ return l.statusAbbrev === "Success" || l.statusAbbrev === "Failure" || isPastWindow(l); }
 function isCancelled(l){ return /cancel/i.test(String(l.statusAbbrev || "")); }
 function statusInfo(l){
   if (isCancelled(l)) return { text:"已取消", cls:"status-cancelled" };
   switch (l.statusAbbrev){
     case "Success": return { text:"成功", cls:"status-success" };
     case "Failure": return { text:"失败", cls:"status-failure" };
-    case "Scheduled": return { text:"已排期", cls:"status-scheduled" };
+    case "Scheduled": return isPastWindow(l) ? { text:"结果待确认", cls:"status-tbd" } : { text:"已排期", cls:"status-scheduled" };
     case "TBD": return { text:"待定", cls:"status-tbd" };
     default: return { text: l.statusAbbrev ? String(l.statusAbbrev) : "待定", cls:"status-tbd" };
   }
