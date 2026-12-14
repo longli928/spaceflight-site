@@ -604,7 +604,9 @@ function mergeLaunch(card, detail, go4, seed) {
       }
     : null;
   const statusAbbrev =
-    detail?.statusAbbrev ||
+    ((card.isPast || card.netMs < Date.now()) && (seed?.statusAbbrev === 'Success' || seed?.statusAbbrev === 'Failure')
+      ? seed.statusAbbrev
+      : detail?.statusAbbrev) ||
     (card.isPast
       ? seed?.statusAbbrev || 'Success'
       : card.netPrecision === 'Minute'
