@@ -778,8 +778,8 @@ export async function buildSchedule() {
 
 // 下一个偶数小时17分（Actions定时17分触发；北京时间=UTC+8，奇偶一致）
 export function nextEvenHourMs(now = Date.now()) {
-  const hourIdx = Math.floor(now / 3600000);
-  let next = hourIdx + 1;
-  if (next % 2 !== 0) next += 1;
-  return next * 3600000 + 17 * 60000;
+  const d = new Date(now + 8 * 3600000);
+  const base = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), 0, 0) - 8 * 3600000;
+  for (const m of [17, 47]) { const t = base + m * 60000; if (t > now) return t; }
+  return base + 3600000 + 17 * 60000;
 }
