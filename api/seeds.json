@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T20:27:02.005409Z",
+ "generatedAt": "2026-12-15T22:14:00.415420Z",
  "launches": [
   {
    "category": "技术验证",
@@ -8437,7 +8437,7 @@
    "netMs": 1797800400000,
    "netPrecision": "Minute",
    "notam": null,
-   "note": "发射日期尚待最终监管批准。",
+   "note": null,
    "orbit": "近地轨道",
    "padName": "2号工位",
    "patchUrl": null,
@@ -8688,6 +8688,15 @@
     ],
     "slnUrl": null,
     "updates": [
+     {
+      "atMs": 1797361020000,
+      "by": "Cosmic_Penguin",
+      "comment": "已获得 FAA 的发射监管批准。",
+      "direction": null,
+      "sourceUrl": "https://drs.faa.gov/browse/excelExternalWindow/DRSDOCID173891218620231102140506.0001",
+      "targetMs": null,
+      "targetPrecision": null
+     },
      {
       "atMs": 1797275640000,
       "by": "Cosmic_Penguin",
