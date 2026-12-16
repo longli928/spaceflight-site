@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T22:14:00.415420Z",
+ "generatedAt": "2026-12-16T02:28:15.105456Z",
  "launches": [
   {
    "category": "技术验证",
@@ -9400,8 +9400,8 @@
    "locationName": "玛希亚半岛, 新西兰",
    "missionName": "LOXSAT 1",
    "name": "电子号（Photon上面级） | LOXSAT 1",
-   "netMs": 1798718400000,
-   "netPrecision": "Year",
+   "netMs": 1797817500000,
+   "netPrecision": "Minute",
    "notam": null,
    "note": null,
    "orbit": "近地轨道",
@@ -9410,14 +9410,59 @@
    "provider": "火箭实验室",
    "result": null,
    "rocket": "电子号（Photon上面级）",
-   "searchText": "Electron/Photon | LOXSAT 1 电子号（Photon上面级） | LOXSAT 1 Electron/Photon 电子号（Photon上面级） LOXSAT 1 LOXSAT 1 Rocket Lab 火箭实验室   Māhia Peninsula, New Zealand 玛希亚半岛, 新西兰 新西兰 试验飞行 近地轨道 Low Earth  ",
-   "sln": null,
-   "statusAbbrev": "TBD",
+   "searchText": "Electron/Photon | LOXSAT 1 电子号（Photon上面级） | LOXSAT 1 Electron/Photon 电子号（Photon上面级） LOXSAT 1 LOXSAT 1 Rocket Lab 火箭实验室   Māhia Peninsula, New Zealand 玛希亚半岛, 新西兰 新西兰 试验飞行 近地轨道 Low Earth  LOXSAT 1 是一颗用于在轨完整低温氧流体管理系统的演示卫星，由 Eta Space 开发，并由 NASA 的 Tipping Point 计划赞助。",
+   "sln": {
+    "booster": null,
+    "flightPlan": [],
+    "missionHeadline": "LOXSAT 1 是一颗用于在轨完整低温氧流体管理系统的演示卫星，由 Eta Space 开发，并由 NASA 的 Tipping Point 计划赞助。",
+    "missionPageUrl": null,
+    "news": [],
+    "slnUrl": null,
+    "updates": [
+     {
+      "atMs": 1797382500000,
+      "by": "Cosmic_Penguin",
+      "comment": "NET 12月21日，TBC。",
+      "direction": "delayed",
+      "sourceUrl": "https://rocketlabcorp.com/launch/launch-safety/",
+      "targetMs": 1797854400000,
+      "targetPrecision": "day"
+     },
+     {
+      "atMs": 1778850840000,
+      "by": "Cosmic_Penguin",
+      "comment": "NET 7月17日。",
+      "direction": "delayed",
+      "sourceUrl": "https://www.nasa.gov/directorates/stmd/tech-demo-missions-program/cryogenic-fluid-management-cfm/nasa-industry-prepare-cryogenic-fuel-technology-demo/",
+      "targetMs": 1784289600000,
+      "targetPrecision": "day"
+     },
+     {
+      "atMs": 1771105020000,
+      "by": "Cosmic_Penguin",
+      "comment": "NET 6月25日。",
+      "direction": null,
+      "sourceUrl": "https://etaspace.com/loxsat",
+      "targetMs": 1782388800000,
+      "targetPrecision": "day"
+     },
+     {
+      "atMs": 1759894380000,
+      "by": "Cosmic_Penguin",
+      "comment": "新增发射。",
+      "direction": "added",
+      "sourceUrl": "https://natlawreview.com/press-releases/eta-spaces-loxsat-rolls-out-rocket-lab-launch-integration",
+      "targetMs": null,
+      "targetPrecision": null
+     }
+    ]
+   },
+   "statusAbbrev": "Scheduled",
    "trajectoryUrl": null,
    "webcastLive": false,
    "webcastUrl": null,
-   "windowEndMs": null,
-   "windowStartMs": null
+   "windowEndMs": 1797817500000,
+   "windowStartMs": 1797817500000
   },
   {
    "category": "政府·保密",
