@@ -1,5 +1,7 @@
 # 航天活动日程表预告（外网版）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Muse 空间「航天活动日程表预告」的 Vercel 外网版，部署到 spaceflight.cc.cd。
 
 ## 文件
@@ -35,3 +37,7 @@ Muse 空间「航天活动日程表预告」的 Vercel 外网版，部署到 spa
   很多通报有图）；两站确实无通报才用其它官方来源并注明。
 - 页脚来源只写 Launch Library 2 与 NASASpaceFlight 论坛。
 - 种子里只放公开数据，无任何密钥。
+
+## 许可证
+
+本仓库自有代码以 [MITNC-1.0](LICENSE)（MIT + NO CLAUDE License）发布。发射数据、官媒通报与图片、内嵌 DSEG 字体（SIL OFL 1.1）等第三方内容遵循各自许可与来源标注。第三方依赖、素材与数据遵循各自许可，不在本许可证覆盖范围内。
