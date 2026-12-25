@@ -342,7 +342,7 @@ function timeLabelBJ(l){
   var c = coarseLabel(l.netMs, l.netPrecision, bjParts);
   return c || fmtBJFull(l.netMs);
 }
-function isPastWindow(l){ return l.statusAbbrev === "Scheduled" && isNum(l.netMs) && (isNum(l.windowEndMs) ? l.windowEndMs : l.netMs) < Date.now(); }
+function isPastWindow(l){ return l.statusAbbrev === "Scheduled" && isNum(l.netMs) && l.netMs < Date.now() && (isNum(l.windowEndMs) ? l.windowEndMs : l.netMs) < Date.now(); }
 function isLaunched(l){ return l.statusAbbrev === "Success" || l.statusAbbrev === "Failure" || isPastWindow(l); }
 function isCancelled(l){ return /cancel/i.test(String(l.statusAbbrev || "")); }
 function statusInfo(l){

@@ -623,6 +623,16 @@ function mergeLaunch(card, detail, go4, seed) {
       out.windowStartMs = go4.windowStartMs;
       out.windowEndMs = go4.windowEndMs;
     }
+    // 窗口须含 NET 且时长 ≤24h 才保留；NET 推迟后旧窗口过期必须清掉，
+    // 否则前端会按旧窗口结束时间把未发射任务误判进「已发射」
+    if (
+      out.windowStartMs == null || out.windowEndMs == null ||
+      !(out.windowStartMs <= out.netMs && out.netMs <= out.windowEndMs) ||
+      out.windowEndMs - out.windowStartMs > 24 * 3600 * 1000
+    ) {
+      out.windowStartMs = null;
+      out.windowEndMs = null;
+    }
     out.webcastUrl =
       card.webcastUrl || detail?.webcastUrl || go4?.webcastUrl || seed.webcastUrl || null;
     out.webcastLive = false;
