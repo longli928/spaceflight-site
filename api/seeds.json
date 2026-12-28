@@ -15694,12 +15694,73 @@
       "windowStartMs": null
     },
     {
-      "category": "未知",
+      "category": "地球科学",
       "categoryFromOfficial": false,
       "countryCode": "GF",
       "countryName": "法属圭亚那",
-      "description": null,
-      "detailFacts": [],
+      "description": "KOMPSAT-6（KOrean Multi-Purpose SATellite-6 的缩略语），又称 Arirang-6（韩语：아리랑 6 호），是 KOMPSAT 系列中的第六颗韩国地球观测卫星。其载荷由一台合成孔径雷达组成，可根据模式提供分辨率为 0.5 米至 20 米的图像。PLATiNO-1 任务将验证搭载 Thales Alenia Space Italia 的 Micro-SAR 载荷的 PLATiNO 平台。该任务设想第一阶段在 619 公里高度以被动模式运行，第二阶段在 410 公里高度以主动模式运行：轨道转移利用 SITAEL HT100 电推进器进行，并验证平台的轨道机动能力。",
+      "detailFacts": [
+        {
+          "label": "制造商",
+          "value": "韩国航空宇宙研究院"
+        },
+        {
+          "label": "运营方",
+          "value": "KASA"
+        },
+        {
+          "label": "载荷数量",
+          "value": "1"
+        },
+        {
+          "label": "总质量",
+          "value": "1,750.0 kg"
+        },
+        {
+          "label": "制造商",
+          "value": "SITAEL S.p.A."
+        },
+        {
+          "label": "运营方",
+          "value": "Italian Space Agency"
+        },
+        {
+          "label": "载荷数量",
+          "value": "1"
+        },
+        {
+          "label": "火箭状态",
+          "value": "现役"
+        },
+        {
+          "label": "起飞推力",
+          "value": "4,500 kN"
+        },
+        {
+          "label": "近地轨道运力",
+          "value": "2,300 kg"
+        },
+        {
+          "label": "级数",
+          "value": "4"
+        },
+        {
+          "label": "助推器",
+          "value": "0"
+        },
+        {
+          "label": "火箭高度",
+          "value": "35.0 m"
+        },
+        {
+          "label": "整流罩直径",
+          "value": "3.3 m"
+        },
+        {
+          "label": "整流罩高度",
+          "value": "9.0 m"
+        }
+      ],
       "heroImageUrl": null,
       "id": "nsf-3821",
       "imageCredit": null,
@@ -15711,14 +15772,14 @@
       "netMs": 1809086400000,
       "netPrecision": "Month",
       "notam": null,
-      "note": null,
-      "orbit": null,
+      "note": "该任务的发射原计划使用俄罗斯国家航天集团的 Angara 1.2 火箭，但韩国科学部因对俄罗斯的制裁取消了该合同，并与 Arianespace 签订了发射合同。最后一次 Vega 发射将由 Arianespace 负责运营。",
+      "orbit": "太阳同步轨道",
       "padName": "ELV (ELA-1)",
       "patchUrl": null,
       "provider": "阿丽亚娜航天",
       "result": null,
       "rocket": "织女星C号",
-      "searchText": "Vega C | KOMPSAT-6 & PLATiNO-1 织女星C号 | KOMPSAT-6 & PLATiNO-1 Vega C 织女星C号 KOMPSAT-6 & PLATiNO-1 KOMPSAT-6 & PLATiNO-1 Arianespace 阿丽亚娜航天 ELV (ELA-1) ELV (ELA-1) Guiana Space Centre, French Guiana, France 圭亚那航天中心, 法属圭亚那, 法国 法属圭亚那 未知    ",
+      "searchText": "Vega C | KOMPSAT-6 & PLATiNO-1 织女星C号 | KOMPSAT-6 & PLATiNO-1 Vega C 织女星C号 KOMPSAT-6 & PLATiNO-1 KOMPSAT-6 & PLATiNO-1 Arianespace 阿丽亚娜航天 ELV (ELA-1) ELV (ELA-1) Guiana Space Centre, French Guiana, France 圭亚那航天中心, 法属圭亚那, 法国 法属圭亚那 地球科学 太阳同步轨道 Sun-Synchronous  ",
       "sln": null,
       "statusAbbrev": "TBD",
       "trajectoryUrl": null,
