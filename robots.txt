@@ -10,5 +10,8 @@ Disallow: /
 User-agent: Claude-SearchBot
 Disallow: /
 
+User-agent: Claude-Agent
+Disallow: /
+
 User-agent: anthropic-ai
 Disallow: /
