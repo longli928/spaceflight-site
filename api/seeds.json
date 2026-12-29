@@ -10908,6 +10908,15 @@
         "slnUrl": null,
         "updates": [
           {
+            "atMs": 1798546800000,
+            "by": "hitura-nobad",
+            "comment": "现瞄准 12 月 30 日 01:28 UTC",
+            "direction": "delayed",
+            "sourceUrl": "https://www.spacex.com/launches/ussf494",
+            "targetMs": 1798594080000,
+            "targetPrecision": "minute"
+          },
+          {
             "atMs": 1798135200000,
             "by": "hitura-nobad",
             "comment": "目前目标为 12月30日 01:20 UTC",
