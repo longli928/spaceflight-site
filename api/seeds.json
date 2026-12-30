@@ -17424,6 +17424,85 @@
       "webcastUrl": "https://www.spacex.com/launches/nrol159",
       "windowEndMs": 1799779800000,
       "windowStartMs": 1799778000000
+    },
+    {
+      "category": "政府·保密",
+      "categoryFromOfficial": false,
+      "countryCode": "US",
+      "countryName": "美国",
+      "description": "SDN（Space Data Network）Backbone 是一个扩散式 LEO 卫星星座，作为一体化网络运行，为联合部队提供强大、韧性强、高容量和低延迟的数据传输。SDN Backbone 与太空发展局（SDA）的传输层协同工作，将负责高吞吐量、低延迟的数据回传。这些系统共同将形成统一开放的架构，为当前和未来的战争部任务提供关键数据传输。",
+      "detailFacts": [
+        {
+          "label": "制造商",
+          "value": "SpaceX"
+        },
+        {
+          "label": "运营方",
+          "value": "美国太空军"
+        },
+        {
+          "label": "火箭状态",
+          "value": "现役"
+        },
+        {
+          "label": "起飞推力",
+          "value": "7,607 kN"
+        },
+        {
+          "label": "近地轨道运力",
+          "value": "22,800 kg"
+        },
+        {
+          "label": "地球同步转移轨道运力",
+          "value": "8,300 kg"
+        },
+        {
+          "label": "级数",
+          "value": "2"
+        },
+        {
+          "label": "助推器",
+          "value": "0"
+        },
+        {
+          "label": "火箭高度",
+          "value": "70.0 m"
+        },
+        {
+          "label": "整流罩直径",
+          "value": "5.2 m"
+        },
+        {
+          "label": "整流罩高度",
+          "value": "13.0 m"
+        }
+      ],
+      "heroImageUrl": null,
+      "id": "nsf-8341",
+      "imageCredit": "SpaceX",
+      "imageUrl": null,
+      "infoUrl": "https://api.nextspaceflight.com/launches/details/8341",
+      "locationName": "范登堡太空军基地, 加利福尼亚州, 美国",
+      "missionName": "USSF-xxx (\"R-10\")",
+      "name": "猎鹰9号 Block 5 | USSF-xxx (\"R-10\")",
+      "netMs": 1799549100000,
+      "netPrecision": "Minute",
+      "notam": null,
+      "note": null,
+      "orbit": "近地轨道",
+      "padName": "SLC-4E",
+      "patchUrl": null,
+      "provider": "SpaceX",
+      "result": null,
+      "rocket": "猎鹰9号 Block 5",
+      "searchText": "Falcon 9 Block 5 | USSF-xxx (\"R-10\") 猎鹰9号 Block 5 | USSF-xxx (\"R-10\") Falcon 9 Block 5 猎鹰9号 Block 5 USSF-xxx (\"R-10\") USSF-xxx (\"R-10\") SpaceX SpaceX SLC-4E SLC-4E Vandenberg SFB, California, USA 范登堡太空军基地, 加利福尼亚州, 美国 美国 政府·保密 近地轨道 Low Earth  ",
+      "sln": null,
+      "statusAbbrev": "Scheduled",
+      "trajectoryUrl": null,
+      "webcastLive": false,
+      "webcastUrl": null,
+      "windowEndMs": null,
+      "windowStartMs": null
     }
   ]
 }
