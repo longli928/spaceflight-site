@@ -10912,6 +10912,24 @@
         "slnUrl": null,
         "updates": [
           {
+            "atMs": 1798590000000,
+            "by": "Cosmic_Penguin",
+            "comment": "现定于1月04日00:11 UTC",
+            "direction": "delayed",
+            "sourceUrl": "https://www.spacex.com/launches/ussf494",
+            "targetMs": 1799021460000,
+            "targetPrecision": "minute"
+          },
+          {
+            "atMs": 1798586160000,
+            "by": "Cosmic_Penguin",
+            "comment": "因发射场天气原因，推迟至 NET 1月1日 UTC。",
+            "direction": "delayed",
+            "sourceUrl": "https://x.com/SLDelta30/status/2138025139635929511",
+            "targetMs": 1798804800000,
+            "targetPrecision": "day"
+          },
+          {
             "atMs": 1798546800000,
             "by": "hitura-nobad",
             "comment": "现瞄准 12 月 30 日 01:28 UTC",
