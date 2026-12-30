@@ -13102,8 +13102,8 @@
       "locationName": "卡纳维拉尔角太空军基地, 佛罗里达州, 美国",
       "missionName": "亚马逊 Leo (LF-05)",
       "name": "猎鹰9号 Block 5 | 亚马逊 Leo (LF-05)",
-      "netMs": 1801396800000,
-      "netPrecision": "Month",
+      "netMs": 1799365740000,
+      "netPrecision": "Minute",
       "notam": null,
       "note": null,
       "orbit": "近地轨道",
@@ -13113,13 +13113,56 @@
       "result": null,
       "rocket": "猎鹰9号 Block 5",
       "searchText": "Falcon 9 Block 5 | Amazon Leo (LF-05) 猎鹰9号 Block 5 | 亚马逊 Leo (LF-05) Falcon 9 Block 5 猎鹰9号 Block 5 Amazon Leo (LF-05) 亚马逊 Leo (LF-05) SpaceX SpaceX SLC-40 SLC-40 Cape Canaveral SFS, Florida, USA 卡纳维拉尔角太空军基地, 佛罗里达州, 美国 美国 通信 近地轨道 Low Earth  ",
-      "sln": null,
-      "statusAbbrev": "TBD",
+      "sln": {
+        "booster": null,
+        "flightPlan": [],
+        "missionHeadline": null,
+        "missionPageUrl": null,
+        "news": [
+          {
+            "atMs": 1770035943000,
+            "source": "SpaceNews",
+            "title": "Amazon 再购买 10 次 Falcon 9 发射",
+            "url": "https://spacenews.com/amazon-buys-10-more-falcon-9-launches/"
+          }
+        ],
+        "slnUrl": null,
+        "updates": [
+          {
+            "atMs": 1798643760000,
+            "by": "Cosmic_Penguin",
+            "comment": "NET 1月7日，TBC。",
+            "direction": "advanced",
+            "sourceUrl": "https://forum.nasaspaceflight.com/index.php?topic=66617.msg2853154#msg2853154",
+            "targetMs": 1799323200000,
+            "targetPrecision": "day"
+          },
+          {
+            "atMs": 1795972920000,
+            "by": "Cosmic_Penguin",
+            "comment": "NET 1月。",
+            "direction": null,
+            "sourceUrl": "https://www.launchphotography.com/Launch_Viewing_Guide.html",
+            "targetMs": 1800014400000,
+            "targetPrecision": "month"
+          },
+          {
+            "atMs": 1780652280000,
+            "by": "Nosu",
+            "comment": "正在添加发射任务",
+            "direction": null,
+            "sourceUrl": "https://spacenews.com/amazon-buys-10-more-falcon-9-launches/",
+            "targetMs": null,
+            "targetPrecision": null
+          }
+        ]
+      },
+      "statusAbbrev": "Scheduled",
       "trajectoryUrl": null,
       "webcastLive": false,
       "webcastUrl": null,
-      "windowEndMs": null,
-      "windowStartMs": null
+      "windowEndMs": 1799377560000,
+      "windowStartMs": 1799365740000
     },
     {
       "category": "载人飞行",
@@ -17495,14 +17538,32 @@
       "provider": "SpaceX",
       "result": null,
       "rocket": "猎鹰9号 Block 5",
-      "searchText": "Falcon 9 Block 5 | USSF-xxx (\"R-10\") 猎鹰9号 Block 5 | USSF-xxx (\"R-10\") Falcon 9 Block 5 猎鹰9号 Block 5 USSF-xxx (\"R-10\") USSF-xxx (\"R-10\") SpaceX SpaceX SLC-4E SLC-4E Vandenberg SFB, California, USA 范登堡太空军基地, 加利福尼亚州, 美国 美国 政府·保密 近地轨道 Low Earth  ",
-      "sln": null,
+      "searchText": "Falcon 9 Block 5 | USSF-xxx (\"R-10\") 猎鹰9号 Block 5 | USSF-xxx (\"R-10\") Falcon 9 Block 5 猎鹰9号 Block 5 USSF-xxx (\"R-10\") USSF-xxx (\"R-10\") SpaceX SpaceX SLC-4E SLC-4E Vandenberg SFB, California, USA 范登堡太空军基地, 加利福尼亚州, 美国 美国 政府·保密 近地轨道 Low Earth  注：USSF 编号待定。",
+      "sln": {
+        "booster": null,
+        "flightPlan": [],
+        "missionHeadline": "注：USSF 编号待定。",
+        "missionPageUrl": null,
+        "news": [],
+        "slnUrl": null,
+        "updates": [
+          {
+            "atMs": 1798644240000,
+            "by": "Cosmic_Penguin",
+            "comment": "已添加发射任务。",
+            "direction": "added",
+            "sourceUrl": "https://forum.nasaspaceflight.com/index.php?topic=66841.msg2853156#msg2853156",
+            "targetMs": null,
+            "targetPrecision": null
+          }
+        ]
+      },
       "statusAbbrev": "Scheduled",
       "trajectoryUrl": null,
       "webcastLive": false,
       "webcastUrl": null,
-      "windowEndMs": null,
-      "windowStartMs": null
+      "windowEndMs": 1799563500000,
+      "windowStartMs": 1799549100000
     }
   ]
 }
