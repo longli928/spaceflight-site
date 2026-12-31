@@ -13067,6 +13067,10 @@
           "value": "Amazon"
         },
         {
+          "label": "载荷数量",
+          "value": "24"
+        },
+        {
           "label": "火箭状态",
           "value": "现役"
         },
@@ -13126,7 +13130,7 @@
         "booster": null,
         "flightPlan": [],
         "missionHeadline": null,
-        "missionPageUrl": null,
+        "missionPageUrl": "https://www.spacex.com/launches/lf-05",
         "news": [
           {
             "atMs": 1770035943000,
@@ -13137,6 +13141,15 @@
         ],
         "slnUrl": null,
         "updates": [
+          {
+            "atMs": 1798739760000,
+            "by": "Cosmic_Penguin",
+            "comment": "可以发射。",
+            "direction": null,
+            "sourceUrl": "https://www.spacex.com/launches/lf-05",
+            "targetMs": null,
+            "targetPrecision": null
+          },
           {
             "atMs": 1798643760000,
             "by": "Cosmic_Penguin",
@@ -13169,7 +13182,7 @@
       "statusAbbrev": "Scheduled",
       "trajectoryUrl": null,
       "webcastLive": false,
-      "webcastUrl": null,
+      "webcastUrl": "https://www.spacex.com/launches/lf-05",
       "windowEndMs": 1799377560000,
       "windowStartMs": 1799365740000
     },
