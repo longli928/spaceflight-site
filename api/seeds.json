@@ -10732,11 +10732,11 @@
       "id": "nsf-8340",
       "imageCredit": "SpaceX",
       "imageUrl": null,
-      "infoUrl": "https://www.nasaspaceflight.com/2026/12/launch-preview-122226/",
+      "infoUrl": "https://www.nasaspaceflight.com/2026/12/launch-preview-122926/",
       "locationName": "范登堡太空军基地, 加利福尼亚州, 美国",
       "missionName": "USSF-494",
       "name": "猎鹰9号 Block 5 | USSF-494",
-      "netMs": 1798422480000,
+      "netMs": 1799449320000,
       "netPrecision": "Minute",
       "notam": null,
       "note": null,
@@ -10912,6 +10912,15 @@
         "slnUrl": null,
         "updates": [
           {
+            "atMs": 1798662780000,
+            "by": "Cosmic_Penguin",
+            "comment": "现瞄准 1月08日 23:02 UTC",
+            "direction": "delayed",
+            "sourceUrl": "https://www.spacex.com/launches/ussf494",
+            "targetMs": 1799449320000,
+            "targetPrecision": "minute"
+          },
+          {
             "atMs": 1798590000000,
             "by": "Cosmic_Penguin",
             "comment": "现定于1月04日00:11 UTC",
@@ -10971,8 +10980,8 @@
       "trajectoryUrl": "https://flightclub.io/result?llId=0825dab9-0f0f-4855-818e-3e88038d5799",
       "webcastLive": false,
       "webcastUrl": "https://www.spacex.com/launches/ussf494",
-      "windowEndMs": 1798436880000,
-      "windowStartMs": 1798422480000
+      "windowEndMs": 1799463720000,
+      "windowStartMs": 1799449320000
     },
     {
       "category": "通信",
