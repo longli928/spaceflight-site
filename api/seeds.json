@@ -13128,7 +13128,128 @@
       "searchText": "Falcon 9 Block 5 | Amazon Leo (LF-05) 猎鹰9号 Block 5 | 亚马逊 Leo (LF-05) Falcon 9 Block 5 猎鹰9号 Block 5 Amazon Leo (LF-05) 亚马逊 Leo (LF-05) SpaceX SpaceX SLC-40 SLC-40 Cape Canaveral SFS, Florida, USA 卡纳维拉尔角太空军基地, 佛罗里达州, 美国 美国 通信 近地轨道 Low Earth  ",
       "sln": {
         "booster": null,
-        "flightPlan": [],
+        "flightPlan": [
+          {
+            "detail": "Launch director verifies go for propellant load",
+            "label": "确认可加注推进剂",
+            "offsetSec": -2280
+          },
+          {
+            "detail": "Start of propelland loading",
+            "label": "推进剂加注",
+            "offsetSec": -2100
+          },
+          {
+            "detail": "Start of liquid oxygen loading in the first stage",
+            "label": "一级液氧加注",
+            "offsetSec": -2100
+          },
+          {
+            "detail": "Start of liquid oxygen loading in the second stage",
+            "label": "二级液氧加注",
+            "offsetSec": -960
+          },
+          {
+            "detail": "Start of engine chilling",
+            "label": "发动机预冷",
+            "offsetSec": -420
+          },
+          {
+            "detail": "The onboard computer takes control over the countdown and runs last checks",
+            "label": "箭上计算机接管倒计时",
+            "offsetSec": -60
+          },
+          {
+            "detail": "Fuel tanks are pressurized to flight levels",
+            "label": "贮箱增压",
+            "offsetSec": -60
+          },
+          {
+            "detail": "Launch director verifies go for launch",
+            "label": "确认可发射",
+            "offsetSec": -45
+          },
+          {
+            "detail": "Start of the engine ignition sequence",
+            "label": "点火",
+            "offsetSec": -3
+          },
+          {
+            "detail": "First upwards movement of the rocket",
+            "label": "起飞",
+            "offsetSec": 0
+          },
+          {
+            "detail": "Maximum dynamic pressure",
+            "label": "最大动压点",
+            "offsetSec": 73
+          },
+          {
+            "detail": "Cut-off of the main engine",
+            "label": "一级主发动机关机",
+            "offsetSec": 146
+          },
+          {
+            "detail": "Separation of the second stage from the first",
+            "label": "一二级分离",
+            "offsetSec": 150
+          },
+          {
+            "detail": "First start of the second engine",
+            "label": "二级发动机第一次点火",
+            "offsetSec": 157
+          },
+          {
+            "detail": "Separation of the payload fairing",
+            "label": "整流罩分离",
+            "offsetSec": 205
+          },
+          {
+            "detail": "Start of the atmospheric entry burn",
+            "label": "再入点火开始",
+            "offsetSec": 362
+          },
+          {
+            "detail": "End of the atmospheric entry burn",
+            "label": "再入点火结束",
+            "offsetSec": 390
+          },
+          {
+            "detail": "Start of the first stage landing burn",
+            "label": "一级着陆点火",
+            "offsetSec": 479
+          },
+          {
+            "detail": "Landing of the first stage",
+            "label": "一级着陆",
+            "offsetSec": 504
+          },
+          {
+            "detail": "First cut-off of the second engine",
+            "label": "二级发动机第一次关机",
+            "offsetSec": 510
+          },
+          {
+            "detail": "Second start of the second engine",
+            "label": "二级发动机第二次点火",
+            "offsetSec": 3169
+          },
+          {
+            "detail": "Second cut-off of the second engine",
+            "label": "二级发动机第二次关机",
+            "offsetSec": 3172
+          },
+          {
+            "detail": "Start of the payload deployment sequence",
+            "label": "载荷部署序列开始",
+            "offsetSec": 3505
+          },
+          {
+            "detail": "End of the payload deployment sequence.",
+            "label": "载荷部署序列结束",
+            "offsetSec": 3967
+          }
+        ],
         "missionHeadline": null,
         "missionPageUrl": "https://www.spacex.com/launches/lf-05",
         "news": [
