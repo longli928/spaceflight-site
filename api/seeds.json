@@ -10908,7 +10908,26 @@
         ],
         "missionHeadline": "为美国太空军执行的一项机密任务，搭载一批用于 SDN Backbone 计划的 Starshield 卫星。",
         "missionPageUrl": "https://www.spacex.com/launches/ussf494",
-        "news": [],
+        "news": [
+          {
+            "atMs": 1798566966000,
+            "source": "Spaceflight Now",
+            "title": "直播报道：SpaceX Falcon 9将为美国太空军发射数据卫星",
+            "url": "https://spaceflightnow.com/2026/12/29/live-coverage-spacex-falcon-9-to-launch-data-satellite-for-u-s-space-force/"
+          },
+          {
+            "atMs": 1798563800000,
+            "source": "NASASpaceflight",
+            "title": "发射预览：Vega C、Falcon 9为2026年收官并开启2027年",
+            "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-122926/"
+          },
+          {
+            "atMs": 1797980373000,
+            "source": "NASASpaceflight",
+            "title": "发射预览：Falcon 9、Soyuz与Electron将于2026年倒数第二周发射，该周以Starship为亮点",
+            "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-122226/"
+          }
+        ],
         "slnUrl": null,
         "updates": [
           {
